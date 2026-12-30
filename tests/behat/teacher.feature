@@ -19,7 +19,7 @@ Feature: Building an activity with pins
       | student1 | C1     | student        |
       | student2 | C1     | student        |
 
-  @_file_upload @accessibility
+  @_file_upload
   Scenario: A teacher creates an activity and draws a pin with a question
     Given I log in as "teacher1"
     And I add a hotspot activity to course "Course 1" section "1"
@@ -31,7 +31,6 @@ Feature: Building an activity with pins
     And I press "Rectangle"
     And I draw from "10,30" to "25,70" on the hotspot file
     And I should see "New pin"
-    And the page should meet accessibility standards with "wcag21aa, wcag22aa" extra tests
     And I set the field "Title" to "Boiler & pump"
     And I expand all fieldsets
     And I set the following fields to these values:
@@ -47,7 +46,11 @@ Feature: Building an activity with pins
 
   @accessibility
   Scenario: A teacher changes layers and deletes a pin
-    Given the following "activities" exist:
+    # Plain text area: the editor of Moodle 5.0 fails the accessibility rules with its resize handle.
+    Given the following "user preferences" exist:
+      | user     | preference | value    |
+      | teacher1 | htmleditor | textarea |
+    And the following "activities" exist:
       | activity | name        | course | idnumber |
       | hotspot  | Steam cycle | C1     | hs1      |
     And the following "mod_hotspot > pins" exist:
@@ -62,11 +65,16 @@ Feature: Building an activity with pins
     Then I should see "Machines" in the "Layers and order" "mod_hotspot > Part"
     And I click on "Pump" "button" in the "Layers and order" "mod_hotspot > Part"
     And the field "Title" matches value "Pump"
+    And I expand all fieldsets
     And the page should meet accessibility standards with "wcag21aa, wcag22aa" extra tests
     And I click on "Delete" "button" in the "Properties of the pin" "mod_hotspot > Part"
     And I click on "Delete" "button" in the "Delete" "dialogue"
     And I should not see "Pump" in the "Layers and order" "mod_hotspot > Part"
     And I should see "Boiler" in the "Layers and order" "mod_hotspot > Part"
+    And I press "Rectangle"
+    And I draw from "10,30" to "25,70" on the hotspot file
+    And I should see "New pin"
+    And the page should meet accessibility standards with "wcag21aa, wcag22aa" extra tests
 
   @accessibility
   Scenario: A seminar shows its results when the teacher opens them

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- Browser tests: the editor page is checked for accessibility with the plain text area, because the text editor of Moodle 5.0 breaks a rule itself. The plugin works as in 1.0.0.
+
 ## 1.0.0
 
 First release.
