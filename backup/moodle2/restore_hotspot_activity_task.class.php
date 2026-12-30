@@ -22,7 +22,7 @@ require_once($CFG->dirroot . '/mod/hotspot/backup/moodle2/restore_hotspot_stepsl
  * Restore of the hotspot activity.
  *
  * @package    mod_hotspot
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

@@ -17,7 +17,7 @@
  * Private pins of a learner.
  *
  * @module     mod_hotspot/notes
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -30,7 +30,7 @@ import {watchForm} from 'core_form/changechecker';
 import {cancel, pick} from 'mod_hotspot/capture';
 import {build} from 'mod_hotspot/model';
 import {deleteNote, getState, saveNote} from 'mod_hotspot/repository';
-import {escapeText, run, waitForPerson} from 'mod_hotspot/util';
+import {escapeText, reveal, run, waitForPerson} from 'mod_hotspot/util';
 
 /** Private pins. */
 export default class Notes {
@@ -108,7 +108,8 @@ export default class Notes {
         replaceNodeContents(viewer.region('inspector'), html, js);
         // The browser asks before a text is lost that is not saved yet.
         watchForm(viewer.region('inspector').querySelector('form'));
-        viewer.region('inspector').querySelector('[name="title"]').focus();
+        viewer.region('inspector').querySelector('[name="title"]').focus({preventScroll: true});
+        reveal(viewer.region('inspector'));
     }
 
     /**

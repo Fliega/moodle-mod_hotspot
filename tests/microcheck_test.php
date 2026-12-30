@@ -22,7 +22,7 @@ use mod_hotspot\local\microcheck;
  * Questions before the text of a pin.
  *
  * @package    mod_hotspot
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \mod_hotspot\local\microcheck

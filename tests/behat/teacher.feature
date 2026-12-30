@@ -44,6 +44,28 @@ Feature: Building an activity with pins
     And I click on "Boiler & pump" "button" in the "Pins and pages" "mod_hotspot > Part"
     And I should see "Which part?"
 
+  Scenario: A pin can be saved after the server was away
+    Given the following "activities" exist:
+      | activity | name        | course | idnumber |
+      | hotspot  | Steam cycle | C1     | hs1      |
+    And the following "mod_hotspot > pins" exist:
+      | activity | title  | place   |
+      | hs1      | Boiler | 0.2 0.5 |
+    And I am on the "hs1" "hotspot activity" page logged in as "teacher1"
+    And I follow "Edit pins"
+    And I change viewport size to "390x844"
+    And I reload the page
+    And I click on "Boiler" "button" in the "Layers and order" "mod_hotspot > Part"
+    And the "Properties of the pin" hotspot part should be in the window
+    When I set the field "Title" to "Boiler <1>"
+    And the server is away for the hotspot page
+    And I press "Save changes"
+    Then I should see "The server did not answer."
+    And the field "Title" matches value "Boiler <1>"
+    And the server is back for the hotspot page
+    And I press "Save changes"
+    And I should see "Boiler <1>" in the "Layers and order" "mod_hotspot > Part"
+
   @accessibility
   Scenario: A teacher changes layers and deletes a pin
     # Plain text area: the editor of Moodle 5.0 fails the accessibility rules with its resize handle.

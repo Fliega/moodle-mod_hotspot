@@ -148,9 +148,17 @@ Use the developer tools of the browser to block requests or to switch the networ
   Switch it on and load the page again: pins, private pins and "Test me" work. Case of version 1.0.2.
 - [ ] TP-94 A PDF file that is damaged: the page says that the file cannot be shown, and the texts of the pins can be read.
 
+- [ ] TP-106 Change the title of a pin in the editor, switch the network off and press *Save changes*. "No connection" appears and the
+      title stays in the form. Switch the network on and press *Save changes* again: the pin has the new title. Case of version 1.0.3.
+      *Automatic: teacher.feature*
+
 ## Display
 
 - [ ] TP-100 All pages at 390, 768, 1366 and 1920 pixels: no text is cut off, no page scrolls sideways.
+- [ ] TP-107 At 390 pixels, choose "Part 40" at the end of the list: its text is in view without scrolling. The same in the editor with
+      its form, and with *Add private pin* after the place is chosen. Case of version 1.0.3. *Automatic: learner.feature*
+- [ ] TP-108 At 390 pixels, choose a wrong place in *Test me*: "Not here. Try again." is in view together with the file. After *Next*,
+      the new task above the file is in view. Case of version 1.0.3. *Automatic: learner.feature*
 - [ ] TP-101 Dark mode in Moodle 5.3: texts, buttons and numbers are readable.
 - [ ] TP-102 Tab through the whole page. The focus is always visible and never stuck in the file.
 - [ ] TP-103 Reduced motion in the operating system: the tour jumps instead of gliding.

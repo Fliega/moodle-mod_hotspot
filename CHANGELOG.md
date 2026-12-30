@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.3
+
+- Editor: after a save that the server refused, *Save changes* stayed switched off, so the text was lost with the next reload. The
+  button works again now, and the page says that the server did not answer.
+- Phones and narrow pages: after a pin is chosen in the list, the page moves to its text, or to its form in the editor. Before, the
+  change happened out of view. The same goes for the form of a private pin, the answer in "Test me" and its next task.
+
 ## 1.0.2
 
 - A short loss of the connection just after a page was opened could leave the page half built without a message, or show an empty error later. The page now loads all it needs at the start and says when the server does not answer.

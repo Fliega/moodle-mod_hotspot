@@ -18,7 +18,7 @@
  * Creates a course of realistic size for tests by hand. Never use it on a real site: it creates accounts.
  *
  * @package    mod_hotspot
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -44,6 +44,7 @@ if (!$CFG->debugdeveloper) {
 $count = max(12, min(2000, (int) $options['learners']));
 $password = $options['password'] !== '' ? $options['password'] : generate_password(20);
 $start = microtime(true);
+raise_memory_limit(MEMORY_HUGE); // The picture of 6000 x 4000 pixels alone needs 100 MB.
 $CFG->noemailever = true;
 \core\session\manager::set_user(get_admin());
 $generator = new testing_data_generator();

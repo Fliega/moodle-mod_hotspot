@@ -23,7 +23,7 @@ use mod_hotspot\event\seminar_submitted;
  * Seminar: everybody places one pin without seeing others, then the teacher shows all of them together.
  *
  * @package    mod_hotspot
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

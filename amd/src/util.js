@@ -17,7 +17,7 @@
  * Small helpers.
  *
  * @module     mod_hotspot/util
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -26,6 +26,12 @@ import TemplateLoader from 'core/local/templates/loader';
 import {exception as showException} from 'core/notification';
 import Pending from 'core/pending';
 import {getStrings} from 'core/str';
+
+/** Pixels at the top and bottom that the bars of the page can cover. */
+const EDGE = 80;
+
+/** Pixels of a card that show what it is about. */
+const HEAD = 120;
 
 /** @type {String} Colour of pins without a layer */
 export const NEUTRAL = '#475569';
@@ -247,6 +253,20 @@ export const escapeText = (text) => make('span', '', text).innerHTML;
  * @returns {String}
  */
 export const fold = (text) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+
+/**
+ * Shows a card from its top. On narrow pages it stands above or below the list, so a click could change it unseen.
+ *
+ * @param {HTMLElement} card
+ */
+export const reveal = (card) => {
+    card.scrollTop = 0;
+    const {top, height} = card.getBoundingClientRect();
+    const start = Math.min(height, HEAD);
+    if (top < EDGE || top + start > window.innerHeight - EDGE) {
+        card.scrollIntoView({block: height > window.innerHeight - 2 * EDGE ? 'start' : 'nearest'});
+    }
+};
 
 /** Small base for objects that tell others what happens. */
 export class Emitter {

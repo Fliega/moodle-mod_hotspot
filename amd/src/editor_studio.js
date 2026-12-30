@@ -17,7 +17,7 @@
  * The studio: draw pins, edit their texts, layers and the order of the tour.
  *
  * @module     mod_hotspot/editor_studio
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -36,7 +36,7 @@ import {cancel, pick} from 'mod_hotspot/capture';
 import {showHandles} from 'mod_hotspot/handles';
 import {build, loadWords} from 'mod_hotspot/model';
 import * as Repository from 'mod_hotspot/repository';
-import {escapeText, preload, run, waitForPerson} from 'mod_hotspot/util';
+import {ConnectionError, escapeText, preload, reveal, run, waitForPerson} from 'mod_hotspot/util';
 import {openPanes, watchSize} from 'mod_hotspot/viewer';
 
 const COLORS = ['#1d4ed8', '#b91c1c', '#15803d', '#7e22ce', '#b45309', '#0e7490', '#be185d', '#4d7c0f'];
@@ -119,6 +119,13 @@ class Studio {
         this.form.addEventListener(this.form.events.FORM_CANCELLED, (event) => {
             event.preventDefault();
             run(() => this.close());
+        });
+        // Moodle leaves the buttons switched off after a failed request, and the text could not be saved any more.
+        this.form.addEventListener(this.form.events.ERROR, (event) => {
+            event.preventDefault();
+            this.form.enableButtons();
+            const error = event.detail;
+            run(() => Promise.reject(error?.errorcode ? error : new ConnectionError()));
         });
         const sortable = new SortableList('[data-region="mhs-studio"] [data-region="tour"]', {isHorizontal: false});
         sortable.getElementName = (element) => $.Deferred().resolve(element.attr('data-title'));
@@ -288,6 +295,7 @@ class Studio {
         await this.form.load({cmid: this.cmid, camera: '', ...args});
         const field = this.region('fields').querySelector('[name="title"]');
         (args.pinid ? this.region('formtitle') : field).focus({preventScroll: true});
+        reveal(this.region('form').parentElement);
     }
 
     /** Closes the form. */

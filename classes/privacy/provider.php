@@ -30,7 +30,7 @@ use mod_hotspot\local\activity;
  * Personal data: private pins, answers in seminars and what learners did with pins.
  *
  * @package    mod_hotspot
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
