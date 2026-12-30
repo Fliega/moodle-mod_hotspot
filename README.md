@@ -76,7 +76,7 @@ servers.
 | What | How much (version 1.0.0) |
 | --- | --- |
 | Unit tests | 79 tests with 275 checks, on Moodle 4.5 and 5.3, each with PostgreSQL and MariaDB |
-| Browser tests | 16 scenarios with 277 steps, on Moodle 4.5 and 5.3, each in Chrome and Firefox |
+| Browser tests | 16 scenarios with 283 steps, on Moodle 4.5 and 5.3, each in Chrome and Firefox |
 | Accessibility | Automatic WCAG 2.2 AA checks of the main pages, within the browser tests |
 | Trial with a full course | 60 learners, 811 pins, an image of 24 megapixels, a PDF file with 120 pages, 3000 lines of code |
 | Speed in this trial | Pages open in 0.4 to 1.4 seconds; a search in all 120 pages takes 0.7 seconds |
