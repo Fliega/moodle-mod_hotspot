@@ -68,15 +68,15 @@ servers.
 | Moodle | 4.5 LTS to 5.3 LTS |
 | PHP | 8.1 or later, as required by the Moodle release |
 | Databases | PostgreSQL and MariaDB (tested) |
-| Release | 1.0.0 (stable) |
+| Release | 1.0.1 (stable) |
 | Dependencies | None. PDF.js is included. |
 
 ## Quality
 
-| What | How much (version 1.0.0) |
+| What | How much (version 1.0.1) |
 | --- | --- |
-| Unit tests | 79 tests with 275 checks, on Moodle 4.5 and 5.3, each with PostgreSQL and MariaDB |
-| Browser tests | 16 scenarios with 283 steps, on Moodle 4.5 and 5.3, each in Chrome and Firefox |
+| Unit tests | 79 tests with 275 checks, on Moodle 4.5 and 5.3, each with PostgreSQL and MariaDB, and on 5.0 with PostgreSQL |
+| Browser tests | 16 scenarios with 288 steps, on Moodle 4.5 and 5.3, each in Chrome and Firefox, and on 5.0 in Chrome |
 | Accessibility | Automatic WCAG 2.2 AA checks of the main pages, within the browser tests |
 | Trial with a full course | 60 learners, 811 pins, an image of 24 megapixels, a PDF file with 120 pages, 3000 lines of code |
 | Speed in this trial | Pages open in 0.4 to 1.4 seconds; a search in all 120 pages takes 0.7 seconds |
