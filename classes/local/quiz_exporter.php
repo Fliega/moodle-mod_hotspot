@@ -22,7 +22,7 @@ use mod_hotspot\event\questions_exported;
  * Makes questions for the question bank from pins. Moodle's own XML import creates them, so they are ordinary questions.
  *
  * @package    mod_hotspot
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

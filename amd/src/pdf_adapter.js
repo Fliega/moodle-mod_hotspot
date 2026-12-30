@@ -17,7 +17,7 @@
  * Shows pages of a PDF file with the bundled copy of PDF.js.
  *
  * @module     mod_hotspot/pdf_adapter
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

@@ -17,7 +17,7 @@
  * "Test me": find the place of a pin. The server knows the answer and checks each attempt.
  *
  * @module     mod_hotspot/selftest
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -27,7 +27,7 @@ import {renderForPromise, replaceNodeContents} from 'core/templates';
 import {cancel, pick} from 'mod_hotspot/capture';
 import {checkLocation} from 'mod_hotspot/repository';
 import {Explore} from 'mod_hotspot/tour_player';
-import {clock, run} from 'mod_hotspot/util';
+import {clock, reveal, run} from 'mod_hotspot/util';
 
 const ATTEMPTS = 3;
 
@@ -182,6 +182,9 @@ export default class SelfTest extends Explore {
         replaceNodeContents(this.viewer.region('inspector'), html, js);
         if (result.solved) {
             this.viewer.region('inspector').querySelector('[data-action="test-next"]').focus({preventScroll: true});
+        }
+        if (Object.keys(result).length) {
+            reveal(this.viewer.region('inspector'));
         }
     }
 

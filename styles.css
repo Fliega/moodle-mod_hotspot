@@ -136,6 +136,12 @@
     padding: 0.75rem;
 }
 
+/* The margin keeps the text clear of the bars of the page. */
+.mhs-banner,
+.mhs-inspector {
+    scroll-margin: 5rem 0;
+}
+
 .mhs-side,
 .mhs-inspector {
     max-height: 48rem;

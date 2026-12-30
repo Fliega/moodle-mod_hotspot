@@ -75,17 +75,19 @@ servers.
 
 ## Quality
 
-| What | How much (version 1.0.2) |
+| What | How much (version 1.0.3) |
 | --- | --- |
-| Unit tests | 79 tests with 275 checks, on Moodle 4.5 and 5.3, each with PostgreSQL, MariaDB and MySQL 8.4, and on 5.0 with PostgreSQL |
-| Browser tests | 16 scenarios with 288 steps, on Moodle 4.5 and 5.3, each in Chrome and Firefox, and on 5.0 in Chrome |
+| Unit tests | 79 tests with 275 checks, on Moodle 4.5 and 5.3, each with PostgreSQL, MariaDB and MySQL 8.4 |
+| Browser tests | 18 scenarios with 330 steps, on Moodle 4.5 and 5.3, each in Chrome and Firefox |
 | Accessibility | Automatic WCAG 2.2 AA checks of the main pages, within the browser tests |
 | Trial with a full course | 60 learners, 811 pins, an image of 24 megapixels, a PDF file with 120 pages, 3000 lines of code |
 | Speed in this trial | Pages open in 0.4 to 1.4 seconds; a search in all 120 pages takes 0.7 seconds |
 | Access | Teacher, tutor of one group, tutor without a group, learner and visitor |
-| Failures | Server not reachable, server without an answer, session ended while a note was written |
+| Appearance | Pages looked at from 390 to 1920 pixels wide, in light and dark mode |
+| Failures | Server not reachable, a save refused with error 503, server without an answer, session ended while a note was written |
 
-Not tested: Safari, real phones and tablets, a screen reader used by a person, and a full class at the same moment.
+The trial with a full course and its times are from version 1.0.0. Not tested: Safari (only its engine WebKit was tried on the
+pages of learners), real phones and tablets, a screen reader used by a person, and a full class at the same moment.
 The figures come from a test site and do not replace a trial on your own site. The [test plan](docs/TEST_PLAN.md) describes
 the cases and the test data.
 
@@ -154,5 +156,5 @@ The export also needs the right to add questions in the chosen category.
 
 ## License
 
-Copyright 2026 [Fliega](https://github.com/Fliega). Licensed under the [GNU General Public License v3 or
+Copyright 2026 [Fliega](http://fliega.com). Licensed under the [GNU General Public License v3 or
 later](LICENSE). PDF.js is included under the Apache License 2.0. Provided without warranty; use at your own risk.

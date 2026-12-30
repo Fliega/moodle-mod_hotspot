@@ -17,7 +17,7 @@
  * The viewer: connects files, outline, text of the open pin and the ways through the pins.
  *
  * @module     mod_hotspot/viewer
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -36,7 +36,7 @@ import * as Repository from 'mod_hotspot/repository';
 import Seminar from 'mod_hotspot/seminar';
 import SelfTest from 'mod_hotspot/selftest';
 import {Branching, Explore, Tour} from 'mod_hotspot/tour_player';
-import {debounce, fold, make, preload, run, tellUnsaved} from 'mod_hotspot/util';
+import {debounce, fold, make, preload, reveal, run, tellUnsaved} from 'mod_hotspot/util';
 
 /** Needed by later steps, so that pins open at once and also after the connection is lost. */
 const LATER = {
@@ -436,11 +436,11 @@ class Viewer {
         }
     }
 
-    /** Puts the keyboard and the screen reader on the text. */
+    /** Puts the keyboard and the screen reader on the text, and brings it into view where it stands above or below the list. */
     focusInspector() {
-        const title = this.region('inspector').querySelector('[data-region="title"]');
-        title?.focus({preventScroll: true});
-        this.region('inspector').scrollTop = 0;
+        const inspector = this.region('inspector');
+        inspector.querySelector('[data-region="title"]')?.focus({preventScroll: true});
+        reveal(inspector);
     }
 
     /**
@@ -651,6 +651,9 @@ class Viewer {
         const banner = this.region('banner');
         banner.hidden = !text;
         banner.textContent = text;
+        if (text) {
+            reveal(banner);
+        }
     }
 
     /** Opens what the address names: #page=4&pin=9&zoom=1.8 */

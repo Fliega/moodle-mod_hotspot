@@ -26,7 +26,7 @@ use Facebook\WebDriver\WebDriverBy;
  * Steps for the file of an activity.
  *
  * @package    mod_hotspot
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -86,6 +86,26 @@ class behat_mod_hotspot extends behat_base {
         $left = (int) round(($x / 100 - 0.5) * $size[0]);
         $top = (int) round(($y / 100 - 0.5) * $size[1]);
         return $driver->action()->moveToElement($stage, $left, $top);
+    }
+
+    /**
+     * Checks that the start of a part can be seen without scrolling. Moodle scrolls softly, so this waits a little.
+     *
+     * @Then /^the "(?P<part>[^"]*)" hotspot part should be in the window$/
+     * @param string $part Name of the part, or "Task" for the line above the file
+     */
+    public function the_part_should_be_in_the_window(string $part): void {
+        $css = $part === 'Task' ? '.mhs-banner' : ".mhs-app section[aria-label=\"{$part}\"]";
+        $script = "(function() {
+            var box = document.querySelector('{$css}').getBoundingClientRect();
+            return box.height > 0 && box.top >= 0 && box.top + Math.min(box.height, 100) <= window.innerHeight;
+        })()";
+        $this->spin(function () use ($script, $part): bool {
+            if (!$this->evaluate_script($script)) {
+                throw new ExpectationException("The part {$part} is outside of the window", $this->getSession());
+            }
+            return true;
+        });
     }
 
     /**

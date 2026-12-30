@@ -143,6 +143,25 @@ Feature: Learning with pins on an image
     And I reload the page
     And I should see "Written in the train" in the "Pins and pages" "mod_hotspot > Part"
 
+  Scenario: On a phone the page moves to what has changed
+    Given I change viewport size to "390x844"
+    And I am on the "hs1" "hotspot activity" page logged in as "student1"
+    When I click on "Turbine" "button" in the "Pins and pages" "mod_hotspot > Part"
+    Then the "Text of the pin" hotspot part should be in the window
+    And I press "Add private pin"
+    And the "Task" hotspot part should be in the window
+    And I press the enter key
+    And I should see "Only you can see this pin"
+    And the "Text of the pin" hotspot part should be in the window
+    And I press "Cancel"
+    And I press "Test me"
+    And the "Task" hotspot part should be in the window
+    And I press "Show the place"
+    And I should see "Not found. The place is shown now."
+    And the "Text of the pin" hotspot part should be in the window
+    And I press "Next"
+    And the "Task" hotspot part should be in the window
+
   Scenario: A decision path leads to different ends
     Given the following "activities" exist:
       | activity | name  | course | idnumber | defaultmode |

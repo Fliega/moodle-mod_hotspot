@@ -17,7 +17,7 @@
  * Handles in the studio: move a pin or its corners with mouse, finger or arrow keys.
  *
  * @module     mod_hotspot/handles
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
