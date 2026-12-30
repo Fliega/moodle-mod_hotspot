@@ -22,6 +22,8 @@ pictures, formulas and a question that has to be answered before the text opens.
 The same pins then serve several purposes: free exploration, a tour in a fixed order, a self-test in which learners have to
 find the places, a printed study sheet, and questions for the question bank.
 
+It is an activity of its own and does not need H5P. Existing H5P image hotspots can be imported.
+
 The activity runs inside your Moodle site. It needs no other account and no AI service, and it loads nothing from other
 servers.
 
@@ -67,7 +69,7 @@ servers.
 | Install path | `mod/hotspot` |
 | Moodle | 4.5 LTS to 5.3 LTS |
 | PHP | 8.1 or later, as required by the Moodle release |
-| Databases | PostgreSQL and MariaDB (tested) |
+| Databases | PostgreSQL, MariaDB and MySQL 8.4 (tested) |
 | Release | 1.0.1 (stable) |
 | Dependencies | None. PDF.js is included. |
 
@@ -75,7 +77,7 @@ servers.
 
 | What | How much (version 1.0.1) |
 | --- | --- |
-| Unit tests | 79 tests with 275 checks, on Moodle 4.5 and 5.3, each with PostgreSQL and MariaDB, and on 5.0 with PostgreSQL |
+| Unit tests | 79 tests with 275 checks, on Moodle 4.5 and 5.3, each with PostgreSQL, MariaDB and MySQL 8.4, and on 5.0 with PostgreSQL |
 | Browser tests | 16 scenarios with 288 steps, on Moodle 4.5 and 5.3, each in Chrome and Firefox, and on 5.0 in Chrome |
 | Accessibility | Automatic WCAG 2.2 AA checks of the main pages, within the browser tests |
 | Trial with a full course | 60 learners, 811 pins, an image of 24 megapixels, a PDF file with 120 pages, 3000 lines of code |
@@ -83,7 +85,7 @@ servers.
 | Access | Teacher, tutor of one group, tutor without a group, learner and visitor |
 | Failures | Server not reachable, server without an answer, session ended while a note was written |
 
-Not tested: Safari, real phones and tablets, a screen reader used by a person, MySQL, and a full class at the same moment.
+Not tested: Safari, real phones and tablets, a screen reader used by a person, and a full class at the same moment.
 The figures come from a test site and do not replace a trial on your own site. The [test plan](docs/TEST_PLAN.md) describes
 the cases and the test data.
 

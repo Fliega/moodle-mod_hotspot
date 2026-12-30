@@ -6,7 +6,7 @@ Copy this file before you tick anything. The numbers of the cases stay the same;
 
 ## Setup
 
-- A test site with Moodle 4.5 to 5.3 on PostgreSQL or MariaDB. Never use a production site: the script below creates accounts.
+- A test site with Moodle 4.5 to 5.3 on PostgreSQL, MariaDB or MySQL. Never use a production site: the script below creates accounts.
 - *Site administration > Development > Debugging*: level DEVELOPER, messages displayed.
 - Course completion and the filter MathJax switched on.
 

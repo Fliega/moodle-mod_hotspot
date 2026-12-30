@@ -6,15 +6,33 @@ Interactive Hotspot
 
 ## Short summary
 
-Interactive images, PDF files, videos and source code for Moodle 4.5 to 5.3: add hotspots with text and questions, guided tours, a self-test and a report. Imports H5P image hotspots and exports to the question bank.
+Clickable hotspots on images, PDF files, videos, audio and source code. A Moodle activity of its own that needs no H5P, with guided tours, questions, a self-test and a report. Imports H5P image hotspots.
 
 ## Description
 
-### Explain things where they are
+Interactive Hotspot is a Moodle activity for explaining a file at the exact place. Upload a picture, a PDF, a video, a recording or a source file, put hotspots on it, and students click them to read, answer and practise. It is a standalone activity and does not need H5P.
 
-A labelled diagram, a clause in a contract, a line in a program: many explanations belong to a place. Interactive Hotspot lets teachers upload the file once and put pins on it. A click opens the explanation, with formatted text, pictures and formulas.
+### If you know H5P image hotspots
 
-It works with images, PDF files with many pages, videos, audio recordings and source code. Two files can stand side by side, for example an X-ray image before and after treatment, or a contract and its draft.
+H5P image hotspots put information on one picture. Interactive Hotspot starts from the same idea and adds:
+
+- More kinds of files: PDF files with many pages, video, audio and source code, not only pictures
+- Two files side by side, for example an X-ray image before and after treatment, or a contract and its draft
+- Areas and line ranges as well as points, sorted in coloured layers
+- Guided tours, decision paths, and questions that come before the explanation
+- A self-test in which students have to find the right place
+- Private notes, a printable study sheet, and a seminar with a heatmap
+- A report that shows on the file itself what was opened, skipped or not found
+
+Existing H5P image hotspots can be imported, from activities of the course or from .h5p files. Each one becomes an Interactive Hotspot with its picture and texts, and the H5P original stays as it is.
+
+### Examples
+
+- Biology: label a heart, then let students find the left ventricle themselves
+- Law: explain the clauses of a contract, page by page
+- Programming: comment on lines of code and ask for the faulty one
+- Languages and music: mark moments in a recording
+- Engineering: lead a tour through the drawing of a machine
 
 ### What students can do
 
@@ -33,10 +51,6 @@ It works with images, PDF files with many pages, videos, audio recordings and so
 - Share a link that opens one pin on the right page, for a forum post or slides
 - See in the report which pins were opened, skipped, answered wrongly or not found
 - Turn pins into quiz questions: multiple choice, numerical, short answer, and drag and drop onto image
-
-### Moving from H5P image hotspots
-
-The import reads H5P image hotspots from activities of the course or from .h5p files. Each package becomes an Interactive Hotspot with its picture and texts. The H5P activities are not changed.
 
 ### Accessibility
 
