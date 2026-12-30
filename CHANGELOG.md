@@ -1,0 +1,15 @@
+# Changelog
+
+## 1.0.0
+
+First release.
+
+- Pins on images, PDF files, videos, recordings and source files: points, rectangles, polygons and line ranges
+- Two files side by side, with slider or overlay, and pins that belong together
+- Explore, guided tour, decision path, self-test "Test me" and seminar with heatmap
+- Questions before the text: one or several right answers, number, word, and word with a pattern
+- Private pins with notes, and a study sheet with a picture of each place
+- Presentation with pointer and spotlight, and links to a pin, page and zoom
+- Editor with layers, grid, undo and exact numbers
+- Report with figures on the file, export to the question bank, import of H5P image hotspots
+- Completion, groups, global search, course reset, backup, restore and Privacy API
