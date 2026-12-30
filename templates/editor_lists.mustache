@@ -1,0 +1,71 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_hotspot/editor_lists
+
+    Layers and pins in the studio.
+
+    Example context (json):
+    {
+        "layers": [{"id": 3, "name": "Pathology", "color": "#b91c1c", "visible": true}],
+        "hastour": true,
+        "tour": [{"id": 7, "key": "p7", "title": "Left ventricle", "label": "1", "color": "#b91c1c", "ink": "#ffffff", "where": "", "isactive": false}],
+        "hasothers": false,
+        "others": []
+    }
+}}
+<div class="mhs-row">
+    <h3 class="mhs-subtitle">{{#str}}layers, mod_hotspot{{/str}}</h3>
+    <button type="button" class="btn btn-secondary btn-sm" data-action="add-layer"><i class="fa fa-plus" aria-hidden="true"></i> {{#str}}layer_add, mod_hotspot{{/str}}</button>
+</div>
+<ul class="mhs-list">
+    {{#layers}}
+        <li class="mhs-layer" style="--mhs-pin: {{color}}">
+            <span class="mhs-swatch" aria-hidden="true"></span> <span class="mhs-entrytext">{{name}}</span>
+            {{^visible}}<i class="fa fa-eye-slash" role="img" aria-label="{{#str}}layer_hidden, mod_hotspot{{/str}}" title="{{#str}}layer_hidden, mod_hotspot{{/str}}"></i>{{/visible}}
+            <button type="button" class="btn btn-link mhs-iconbutton" data-action="edit-layer" data-id="{{id}}" title="{{#str}}edit, core{{/str}}" aria-label="{{#str}}edit, core{{/str}} {{name}}"><i class="fa fa-pencil" aria-hidden="true"></i></button>
+            <button type="button" class="btn btn-link mhs-iconbutton" data-action="delete-layer" data-id="{{id}}" title="{{#str}}delete, core{{/str}}" aria-label="{{#str}}delete, core{{/str}} {{name}}"><i class="fa fa-trash" aria-hidden="true"></i></button>
+        </li>
+    {{/layers}}
+</ul>
+{{#hastour}}
+    <h3 class="mhs-subtitle">{{#str}}tour_steps, mod_hotspot{{/str}}</h3>
+    <ul class="mhs-list" data-region="tour">
+        {{#tour}}
+            <li class="mhs-step" data-id="{{id}}" data-title="{{title}}">
+                {{> core/drag_handle}}
+                <button type="button" class="mhs-entry{{#isactive}} mhs-active{{/isactive}}" data-open="{{key}}"{{#isactive}} aria-current="true"{{/isactive}}>
+                    <span class="mhs-dot" style="--mhs-pin: {{color}}; --mhs-ink: {{ink}}" aria-hidden="true">{{label}}</span>
+                    <span class="mhs-entrytext"><span>{{title}}</span> <span class="mhs-facts">{{where}}</span></span>
+                </button>
+            </li>
+        {{/tour}}
+    </ul>
+{{/hastour}}
+{{#hasothers}}
+    <h3 class="mhs-subtitle">{{#hastour}}{{#str}}pins_other, mod_hotspot{{/str}}{{/hastour}}{{^hastour}}{{#str}}pins, mod_hotspot{{/str}}{{/hastour}}</h3>
+    <ul class="mhs-list">
+        {{#others}}
+            <li>
+                <button type="button" class="mhs-entry{{#isactive}} mhs-active{{/isactive}}" data-open="{{key}}"{{#isactive}} aria-current="true"{{/isactive}}>
+                    <span class="mhs-dot" style="--mhs-pin: {{color}}; --mhs-ink: {{ink}}" aria-hidden="true">{{label}}</span>
+                    <span class="mhs-entrytext"><span>{{title}}</span> <span class="mhs-facts">{{where}}</span></span>
+                </button>
+            </li>
+        {{/others}}
+    </ul>
+{{/hasothers}}

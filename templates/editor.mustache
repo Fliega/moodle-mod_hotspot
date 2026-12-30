@@ -1,0 +1,73 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_hotspot/editor
+
+    Studio for teachers.
+
+    Example context (json):
+    {
+        "cmid": 12,
+        "contextid": 40,
+        "pdfjs": "https://example.com/mod/hotspot/thirdparty/pdfjs/",
+        "viewurl": "https://example.com/mod/hotspot/view.php?id=12",
+        "questionsurl": "https://example.com/mod/hotspot/questions.php?id=12",
+        "settingsurl": "https://example.com/course/modedit.php?update=12",
+        "hasmedia": true,
+        "shapes": [{"shape": "point", "label": "Point"}]
+    }
+}}
+{{^hasmedia}}
+    <div class="alert alert-warning">{{#str}}no_media, mod_hotspot{{/str}} <a href="{{settingsurl}}">{{#str}}settings, core{{/str}}</a></div>
+{{/hasmedia}}
+{{#hasmedia}}
+    <div class="mhs-app mhs-studio" data-region="mhs-studio" data-cmid="{{cmid}}" data-contextid="{{contextid}}" data-pdfjs="{{pdfjs}}">
+        <div class="mhs-bar">
+            <div class="mhs-tabs" role="group" aria-label="{{#str}}tools, mod_hotspot{{/str}}">
+                <button type="button" class="mhs-tab" data-draw="" aria-pressed="true"><i class="fa fa-mouse-pointer" aria-hidden="true"></i> {{#str}}tool_select, mod_hotspot{{/str}}</button>
+                {{#shapes}}
+                    <button type="button" class="mhs-tab" data-draw="{{shape}}" aria-pressed="false"><i class="fa mhs-tool-{{shape}}" aria-hidden="true"></i> {{label}}</button>
+                {{/shapes}}
+            </div>
+            <div class="mhs-actions">
+                <button type="button" class="btn btn-secondary btn-sm" data-action="undo" disabled><i class="fa fa-undo" aria-hidden="true"></i> {{#str}}undo, mod_hotspot{{/str}}</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-action="redo" disabled><i class="fa fa-repeat" aria-hidden="true"></i> {{#str}}redo, mod_hotspot{{/str}}</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-action="grid" aria-pressed="false"><i class="fa fa-th" aria-hidden="true"></i> {{#str}}grid, mod_hotspot{{/str}}</button>
+                <label class="mhs-check">{{#str}}opacity, mod_hotspot{{/str}} <input type="range" min="0" max="80" value="25" data-region="opacity"></label>
+                <a class="btn btn-secondary btn-sm" href="{{questionsurl}}">{{#str}}page_questions, mod_hotspot{{/str}}</a>
+                <a class="btn btn-primary btn-sm" href="{{viewurl}}"><i class="fa fa-eye" aria-hidden="true"></i> {{#str}}preview, mod_hotspot{{/str}}</a>
+            </div>
+        </div>
+        <div class="mhs-columns">
+            <section class="mhs-card mhs-side" aria-label="{{#str}}layers_and_order, mod_hotspot{{/str}}" data-region="lists"></section>
+            <section class="mhs-card mhs-main" aria-label="{{#str}}media, mod_hotspot{{/str}}">
+                <div class="mhs-banner" data-region="banner" role="status" hidden></div>
+                <div class="mhs-panes" data-region="panes"><p class="mhs-facts" data-region="loading">{{#str}}loading, core{{/str}}</p></div>
+            </section>
+            <section class="mhs-card mhs-inspector" aria-label="{{#str}}properties, mod_hotspot{{/str}}">
+                <div data-region="intro" class="mhs-inspected"><p>{{#str}}studio_intro, mod_hotspot{{/str}}</p></div>
+                <div data-region="form" class="mhs-form" hidden>
+                    <div class="mhs-row">
+                        <h3 class="mhs-title" tabindex="-1" data-region="formtitle"></h3>
+                        <button type="button" class="btn btn-link mhs-delete" data-action="delete">{{#str}}delete, core{{/str}}</button>
+                    </div>
+                    <div data-region="fields"></div>
+                </div>
+            </section>
+        </div>
+    </div>
+{{/hasmedia}}

@@ -1,0 +1,44 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_hotspot/test_result
+
+    Result of the self-test.
+
+    Example context (json):
+    {
+        "found": 3,
+        "total": 4,
+        "time": "2:10",
+        "first": 2,
+        "hasmissed": true,
+        "missed": [{"title": "Turbine valve"}]
+    }
+}}
+<div class="mhs-inspected">
+    <h3 class="mhs-title" tabindex="-1" data-region="title">{{#str}}test_result, mod_hotspot, { "found": {{found}}, "total": {{total}} }{{/str}}</h3>
+    <p>{{#str}}test_first, mod_hotspot, {{first}}{{/str}}</p>
+    <p>{{#str}}test_time, mod_hotspot, {{time}}{{/str}}</p>
+    {{#hasmissed}}
+        <h4 class="mhs-subtitle">{{#str}}test_repeat, mod_hotspot{{/str}}</h4>
+        <ul>{{#missed}}<li>{{title}}</li>{{/missed}}</ul>
+    {{/hasmissed}}
+</div>
+<div class="mhs-foot">
+    {{#hasmissed}}<button type="button" class="btn btn-primary" data-action="test-missed">{{#str}}test_onlymissed, mod_hotspot{{/str}}</button>{{/hasmissed}}
+    <button type="button" class="btn btn-secondary" data-action="test-again">{{#str}}test_again, mod_hotspot{{/str}}</button>
+</div>

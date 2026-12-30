@@ -1,0 +1,109 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_hotspot/inspector
+
+    Text of the open pin, its question and its choices.
+
+    Example context (json):
+    {
+        "key": "p7",
+        "title": "Left ventricle",
+        "color": "#b91c1c",
+        "ink": "#ffffff",
+        "label": "2",
+        "badgename": "Exam key",
+        "layer": "Pathology",
+        "where": "Page 3",
+        "position": "Step 2 of 4",
+        "isnote": false,
+        "content": "<p>Marked enlargement.</p>",
+        "locked": true,
+        "check": {
+            "question": "Which ratio is normal?",
+            "ischoice": true,
+            "inputtype": "radio",
+            "options": [{"index": 0, "text": "Below 0.5"}, {"index": 1, "text": "Above 0.5"}]
+        },
+        "linked": "Same place after the operation",
+        "hasbranches": true,
+        "branches": [{"label": "Wait", "target": 8}],
+        "isend": false,
+        "walks": true,
+        "hasprevious": true,
+        "hasnext": true
+    }
+}}
+<div class="mhs-inspected">
+    <div class="mhs-row">
+        <h3 class="mhs-title" tabindex="-1" data-region="title"><span class="mhs-dot" style="--mhs-pin: {{color}}; --mhs-ink: {{ink}}" aria-hidden="true">{{label}}</span> {{title}}</h3>
+        <button type="button" class="btn btn-link mhs-iconbutton" data-action="close" title="{{#str}}closebuttontitle, core{{/str}}" aria-label="{{#str}}closebuttontitle, core{{/str}}"><i class="fa fa-times" aria-hidden="true"></i></button>
+    </div>
+    <p class="mhs-facts">
+        {{#badgename}}<span class="mhs-badge">{{badgename}}</span>{{/badgename}}
+        {{#layer}}<span>{{layer}}</span>{{/layer}}
+        {{#where}}<span>{{where}}</span>{{/where}}
+        {{#position}}<strong>{{position}}</strong>{{/position}}
+    </p>
+    {{#check}}
+        <form class="mhs-question" data-region="check">
+            <p class="mhs-locked"><i class="fa fa-lock" aria-hidden="true"></i> {{#str}}check_first, mod_hotspot{{/str}}</p>
+            {{#ischoice}}
+                <fieldset>
+                    <legend>{{{question}}}</legend>
+                    {{#options}}
+                        <label class="mhs-option"><input type="{{inputtype}}" name="mhs-answer" value="{{index}}"> <span>{{{text}}}</span></label>
+                    {{/options}}
+                </fieldset>
+            {{/ischoice}}
+            {{^ischoice}}
+                <label for="mhs-answer-{{key}}">{{{question}}}</label>
+                <input type="text" class="form-control" id="mhs-answer-{{key}}" name="mhs-answer" maxlength="500" autocomplete="off">
+            {{/ischoice}}
+            <p class="mhs-result" data-region="result" role="status"></p>
+            <button type="submit" class="btn btn-primary">{{#str}}check_answer, mod_hotspot{{/str}}</button>
+        </form>
+    {{/check}}
+    {{#passed}}<p class="mhs-right" role="status"><i class="fa fa-check" aria-hidden="true"></i> {{#str}}check_right, mod_hotspot{{/str}}</p>{{/passed}}
+    <div class="mhs-content">{{{content}}}</div>
+    {{#linked}}
+        <button type="button" class="btn btn-secondary mhs-wide" data-action="linked"><i class="fa fa-exchange" aria-hidden="true"></i> {{#str}}linked_show, mod_hotspot{{/str}} {{linked}}</button>
+    {{/linked}}
+    {{#hasbranches}}
+        <div class="mhs-choices" role="group" aria-label="{{#str}}branches, mod_hotspot{{/str}}">
+            {{#branches}}
+                <button type="button" class="btn btn-primary mhs-wide" data-action="branch" data-target="{{target}}">{{label}}</button>
+            {{/branches}}
+        </div>
+    {{/hasbranches}}
+    {{#isend}}
+        <p class="mhs-end">{{#str}}branch_end, mod_hotspot{{/str}}</p>
+        <button type="button" class="btn btn-primary mhs-wide" data-action="restart">{{#str}}branch_restart, mod_hotspot{{/str}}</button>
+    {{/isend}}
+</div>
+<div class="mhs-foot">
+    {{#isnote}}
+        <button type="button" class="btn btn-secondary" data-action="edit-note">{{#str}}edit, core{{/str}}</button>
+        <button type="button" class="btn btn-secondary" data-action="delete-note">{{#str}}delete, core{{/str}}</button>
+    {{/isnote}}
+    {{^isnote}}
+        <button type="button" class="btn btn-secondary" data-action="previous"{{^hasprevious}} disabled{{/hasprevious}}><i class="fa fa-arrow-left" aria-hidden="true"></i> {{#str}}previous, core{{/str}}</button>
+        {{#walks}}
+            <button type="button" class="btn btn-primary" data-action="next"{{^hasnext}} disabled{{/hasnext}}>{{#str}}next, core{{/str}} <i class="fa fa-arrow-right" aria-hidden="true"></i></button>
+        {{/walks}}
+    {{/isnote}}
+</div>

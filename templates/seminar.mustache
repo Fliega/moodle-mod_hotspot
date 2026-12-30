@@ -1,0 +1,56 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_hotspot/seminar
+
+    Task and results of a seminar.
+
+    Example context (json):
+    {
+        "prompt": "Where does the argument break down?",
+        "manages": true,
+        "learner": false,
+        "revealed": true,
+        "count": 24,
+        "hasown": false,
+        "canplace": false,
+        "hasplaces": true,
+        "places": [{"count": 14, "where": "Page 2: 40 %, 31 %"}]
+    }
+}}
+<div class="mhs-inspected">
+    <h3 class="mhs-title" tabindex="-1" data-region="title">{{#str}}mode_seminar, mod_hotspot{{/str}}</h3>
+    <div class="mhs-content">{{{prompt}}}</div>
+    {{#canplace}}
+        <p>{{#hasown}}{{#str}}seminar_placed, mod_hotspot{{/str}}{{/hasown}}{{^hasown}}{{#str}}seminar_intro, mod_hotspot{{/str}}{{/hasown}}</p>
+        <button type="button" class="btn btn-primary mhs-wide" data-action="seminar-place">{{#hasown}}{{#str}}seminar_change, mod_hotspot{{/str}}{{/hasown}}{{^hasown}}{{#str}}seminar_place, mod_hotspot{{/str}}{{/hasown}}</button>
+        <button type="button" class="btn btn-secondary mhs-wide" data-action="seminar-refresh">{{#str}}seminar_refresh, mod_hotspot{{/str}}</button>
+    {{/canplace}}
+    {{#manages}}<p role="status">{{#str}}seminar_count, mod_hotspot, {{count}}{{/str}}</p>{{/manages}}
+    {{#revealed}}
+        <h4 class="mhs-subtitle">{{#str}}seminar_results, mod_hotspot{{/str}}</h4>
+        {{#hasplaces}}<ol class="mhs-places">{{#places}}<li><strong>{{count}}</strong> <span>{{where}}</span></li>{{/places}}</ol>{{/hasplaces}}
+        {{^hasplaces}}<p>{{#str}}seminar_none, mod_hotspot{{/str}}</p>{{/hasplaces}}
+    {{/revealed}}
+</div>
+{{#manages}}
+    <div class="mhs-foot">
+        {{^revealed}}<button type="button" class="btn btn-primary" data-action="seminar-reveal">{{#str}}seminar_reveal, mod_hotspot{{/str}}</button>{{/revealed}}
+        {{#revealed}}<button type="button" class="btn btn-secondary" data-action="seminar-hide">{{#str}}seminar_hide, mod_hotspot{{/str}}</button>{{/revealed}}
+        <button type="button" class="btn btn-secondary" data-action="seminar-clear">{{#str}}seminar_clear, mod_hotspot{{/str}}</button>
+    </div>
+{{/manages}}

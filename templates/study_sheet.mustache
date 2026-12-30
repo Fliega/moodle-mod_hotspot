@@ -1,0 +1,96 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_hotspot/study_sheet
+
+    Sheet for printing: pins of the teacher and private pins, each with its part of the file.
+
+    Example context (json):
+    {
+        "cmid": 12,
+        "contextid": 40,
+        "pdfjs": "https://example.com/mod/hotspot/thirdparty/pdfjs/",
+        "viewurl": "https://example.com/mod/hotspot/view.php?id=12",
+        "name": "Thorax",
+        "course": "Anatomy",
+        "date": "30 December 2026",
+        "haspins": true,
+        "pins": [
+            {
+                "id": 7,
+                "title": "Left ventricle",
+                "badge": "Exam key",
+                "where": "Page 3",
+                "locked": false,
+                "content": "<p>Marked enlargement.</p>",
+                "side": "primary",
+                "shape": "point",
+                "geometry": "{\"x\":0.5,\"y\":0.5}",
+                "pagenum": 3,
+                "timestart": 0,
+                "haspicture": true
+            }
+        ],
+        "hasnotes": false,
+        "notes": []
+    }
+}}
+<div class="mhs-app mhs-sheet" data-region="mhs-sheet" data-cmid="{{cmid}}" data-contextid="{{contextid}}" data-pdfjs="{{pdfjs}}">
+    <div class="mhs-bar mhs-noprint">
+        <div class="mhs-actions">
+            <a class="btn btn-secondary" href="{{viewurl}}">{{#str}}back, core{{/str}}</a>
+            {{#haspins}}<label class="mhs-check"><input type="checkbox" data-part="pins" checked> {{#str}}sheet_pins, mod_hotspot{{/str}}</label>{{/haspins}}
+            {{#hasnotes}}<label class="mhs-check"><input type="checkbox" data-part="notes" checked> {{#str}}notes, mod_hotspot{{/str}}</label>{{/hasnotes}}
+            <span class="mhs-facts" data-region="status" role="status"></span>
+            <button type="button" class="btn btn-primary" data-action="print" disabled><i class="fa fa-print" aria-hidden="true"></i> {{#str}}sheet_print, mod_hotspot{{/str}}</button>
+        </div>
+    </div>
+    <h2>{{name}}</h2>
+    <p class="mhs-facts"><span>{{course}}</span> <span>{{date}}</span></p>
+    {{#haspins}}
+        <section data-region="pins">
+            <h3 class="mhs-subtitle">{{#str}}pins, mod_hotspot{{/str}}</h3>
+            {{#pins}}
+                <article class="mhs-sheetpin" data-side="{{side}}" data-shape="{{shape}}" data-geometry="{{geometry}}" data-page="{{pagenum}}" data-time="{{timestart}}">
+                    {{#haspicture}}<div class="mhs-crop" data-region="crop"></div>{{/haspicture}}
+                    <div class="mhs-sheettext">
+                        <h4>{{title}}</h4>
+                        <p class="mhs-facts">{{#badge}}<span class="mhs-badge">{{badge}}</span>{{/badge}} {{#where}}<span>{{where}}</span>{{/where}}</p>
+                        {{#locked}}<p><em>{{#str}}sheet_locked, mod_hotspot{{/str}}</em></p>{{/locked}}
+                        <div class="mhs-content">{{{content}}}</div>
+                    </div>
+                </article>
+            {{/pins}}
+        </section>
+    {{/haspins}}
+    {{#hasnotes}}
+        <section data-region="notes">
+            <h3 class="mhs-subtitle">{{#str}}notes, mod_hotspot{{/str}}</h3>
+            {{#notes}}
+                <article class="mhs-sheetpin" data-side="{{side}}" data-shape="{{shape}}" data-geometry="{{geometry}}" data-page="{{pagenum}}" data-time="{{timestart}}">
+                    {{#haspicture}}<div class="mhs-crop" data-region="crop"></div>{{/haspicture}}
+                    <div class="mhs-sheettext">
+                        <h4>{{title}}</h4>
+                        <p class="mhs-facts">{{#badge}}<span class="mhs-badge">{{badge}}</span>{{/badge}} {{#where}}<span>{{where}}</span>{{/where}}</p>
+                        <div class="mhs-note">{{note}}</div>
+                    </div>
+                </article>
+            {{/notes}}
+        </section>
+    {{/hasnotes}}
+    {{^haspins}}{{^hasnotes}}<p>{{#str}}no_pins, mod_hotspot{{/str}}</p>{{/hasnotes}}{{/haspins}}
+</div>

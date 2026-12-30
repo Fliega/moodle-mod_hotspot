@@ -1,0 +1,87 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_hotspot/viewer
+
+    Viewer with outline, file and text of the open pin.
+
+    Example context (json):
+    {
+        "cmid": 12,
+        "contextid": 40,
+        "pdfjs": "https://example.com/mod/hotspot/thirdparty/pdfjs/",
+        "viewurl": "https://example.com/mod/hotspot/view.php?id=12",
+        "manages": true,
+        "workspaceurl": "https://example.com/mod/hotspot/workspace.php?id=12",
+        "sheeturl": "https://example.com/mod/hotspot/export.php?id=12",
+        "settingsurl": "https://example.com/course/modedit.php?update=12",
+        "hasmedia": true,
+        "needspins": false
+    }
+}}
+{{^hasmedia}}
+    <div class="alert alert-warning">{{#str}}no_media, mod_hotspot{{/str}} {{#manages}}<a href="{{settingsurl}}">{{#str}}settings, core{{/str}}</a>{{/manages}}</div>
+{{/hasmedia}}
+{{#hasmedia}}
+    {{#needspins}}
+        <div class="alert alert-info">{{#str}}needs_pins, mod_hotspot{{/str}} <a class="btn btn-primary" href="{{workspaceurl}}">{{#str}}page_workspace, mod_hotspot{{/str}}</a></div>
+    {{/needspins}}
+    <div class="mhs-app" data-region="mhs-viewer" data-cmid="{{cmid}}" data-contextid="{{contextid}}" data-pdfjs="{{pdfjs}}" data-viewurl="{{viewurl}}" data-manages="{{#manages}}1{{/manages}}">
+        <div class="mhs-bar">
+            <div class="mhs-tabs" role="group" aria-label="{{#str}}mode, mod_hotspot{{/str}}" data-region="tabs">
+                <button type="button" class="mhs-tab" data-mode="seminar" aria-pressed="false" hidden><i class="fa fa-users" aria-hidden="true"></i> {{#str}}mode_seminar, mod_hotspot{{/str}}</button>
+                <button type="button" class="mhs-tab" data-mode="explore" aria-pressed="false" hidden><i class="fa fa-compass" aria-hidden="true"></i> {{#str}}mode_explore, mod_hotspot{{/str}}</button>
+                <button type="button" class="mhs-tab" data-mode="tour" aria-pressed="false" hidden><i class="fa fa-map" aria-hidden="true"></i> {{#str}}mode_tour, mod_hotspot{{/str}}</button>
+                <button type="button" class="mhs-tab" data-mode="branching" aria-pressed="false" hidden><i class="fa fa-random" aria-hidden="true"></i> {{#str}}mode_branching, mod_hotspot{{/str}}</button>
+                <button type="button" class="mhs-tab" data-mode="test" aria-pressed="false" hidden><i class="fa fa-crosshairs" aria-hidden="true"></i> {{#str}}mode_test, mod_hotspot{{/str}}</button>
+            </div>
+            <div class="mhs-actions">
+                <span class="mhs-score" data-region="score"></span>
+                <span class="mhs-group" data-region="presenter" hidden>
+                    <button type="button" class="btn btn-secondary btn-sm" data-action="laser" aria-pressed="false">{{#str}}present_laser, mod_hotspot{{/str}}</button>
+                    <button type="button" class="btn btn-secondary btn-sm" data-action="spotlight" aria-pressed="false">{{#str}}present_spotlight, mod_hotspot{{/str}}</button>
+                </span>
+                <button type="button" class="btn btn-secondary btn-sm" data-action="add-note" hidden><i class="fa fa-map-marker" aria-hidden="true"></i> {{#str}}note_add, mod_hotspot{{/str}}</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-action="link"><i class="fa fa-link" aria-hidden="true"></i> {{#str}}link_copy, mod_hotspot{{/str}}</button>
+                {{#sheeturl}}<a class="btn btn-secondary btn-sm mhs-screenonly" href="{{sheeturl}}"><i class="fa fa-print" aria-hidden="true"></i> {{#str}}page_export, mod_hotspot{{/str}}</a>{{/sheeturl}}
+                {{#manages}}<a class="btn btn-secondary btn-sm mhs-screenonly" href="{{workspaceurl}}"><i class="fa fa-pencil" aria-hidden="true"></i> {{#str}}page_workspace, mod_hotspot{{/str}}</a>{{/manages}}
+                <button type="button" class="btn btn-secondary btn-sm" data-action="present" aria-pressed="false"><i class="fa fa-desktop" aria-hidden="true"></i> {{#str}}present, mod_hotspot{{/str}}</button>
+            </div>
+        </div>
+        <div class="mhs-columns">
+            <section class="mhs-card mhs-side" aria-label="{{#str}}outline, mod_hotspot{{/str}}" data-region="side">
+                <div data-region="tasks" hidden></div>
+                <div data-region="outline-tools">
+                    <label class="mhs-search"><span class="mhs-label">{{#str}}search, core{{/str}}</span> <input type="search" class="form-control" data-region="search"></label>
+                    <div data-region="layers"></div>
+                    <p class="mhs-facts" data-region="progress" role="status"></p>
+                </div>
+                <div data-region="outline"></div>
+                <details class="mhs-pages" data-region="thumbnails" hidden>
+                    <summary>{{#str}}pages, mod_hotspot{{/str}}</summary>
+                    <div class="mhs-thumbs"></div>
+                </details>
+            </section>
+            <section class="mhs-card mhs-main" aria-label="{{#str}}media, mod_hotspot{{/str}}">
+                <div class="mhs-banner" data-region="banner" role="status" hidden></div>
+                <div data-region="compare"></div>
+                <div class="mhs-panes" data-region="panes"><p class="mhs-facts" data-region="loading">{{#str}}loading, core{{/str}}</p></div>
+            </section>
+            <section class="mhs-card mhs-inspector" aria-label="{{#str}}inspector, mod_hotspot{{/str}}" data-region="inspector"></section>
+        </div>
+    </div>
+{{/hasmedia}}

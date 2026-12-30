@@ -1,0 +1,81 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_hotspot/pane
+
+    One file with its tools.
+
+    Example context (json):
+    {
+        "name": "thorax.png",
+        "side": "primary",
+        "zooms": true,
+        "haspages": true,
+        "plays": false,
+        "audio": false
+    }
+}}
+<div class="mhs-pane" data-side="{{side}}">
+    <div class="mhs-tools">
+        <span class="mhs-filename">{{name}}</span>
+        {{#haspages}}
+            <span class="mhs-group">
+                <button type="button" class="btn btn-secondary btn-sm" data-tool="previous" title="{{#str}}page_previous, mod_hotspot{{/str}}" aria-label="{{#str}}page_previous, mod_hotspot{{/str}}"><i class="fa fa-chevron-up" aria-hidden="true"></i></button>
+                <input type="number" min="1" value="1" class="form-control form-control-sm mhs-pageinput" data-tool="page" aria-label="{{#str}}page, mod_hotspot{{/str}}">
+                <span data-region="pages"></span>
+                <button type="button" class="btn btn-secondary btn-sm" data-tool="next" title="{{#str}}page_next, mod_hotspot{{/str}}" aria-label="{{#str}}page_next, mod_hotspot{{/str}}"><i class="fa fa-chevron-down" aria-hidden="true"></i></button>
+            </span>
+        {{/haspages}}
+        {{#zooms}}
+            <span class="mhs-group">
+                <button type="button" class="btn btn-secondary btn-sm" data-tool="out" title="{{#str}}zoom_out, mod_hotspot{{/str}}" aria-label="{{#str}}zoom_out, mod_hotspot{{/str}}"><i class="fa fa-search-minus" aria-hidden="true"></i></button>
+                <button type="button" class="btn btn-secondary btn-sm mhs-percent" data-tool="fit" title="{{#str}}zoom_fit, mod_hotspot{{/str}}">100 %</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-tool="in" title="{{#str}}zoom_in, mod_hotspot{{/str}}" aria-label="{{#str}}zoom_in, mod_hotspot{{/str}}"><i class="fa fa-search-plus" aria-hidden="true"></i></button>
+            </span>
+        {{/zooms}}
+    </div>
+    <div class="mhs-frame">
+        <div class="mhs-scroller" data-region="scroller" tabindex="0" role="region" aria-label="{{name}}">
+            <div class="mhs-stage" data-region="stage">
+                <svg class="mhs-shapes" data-region="shapes" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"></svg>
+                <div class="mhs-pins" data-region="pins"></div>
+            </div>
+        </div>
+    </div>
+    {{#plays}}
+        <div class="mhs-player" data-region="player">
+            <div class="mhs-track">
+                <input type="range" min="0" max="1" step="0.1" value="0" data-player="seek" aria-label="{{#str}}player_seek, mod_hotspot{{/str}}">
+                <div class="mhs-marks" data-player="marks"></div>
+            </div>
+            <div class="mhs-group">
+                <button type="button" class="btn btn-secondary btn-sm mhs-play" data-player="play" aria-pressed="false" title="{{#str}}player_play, mod_hotspot{{/str}}" aria-label="{{#str}}player_play, mod_hotspot{{/str}}"><i class="fa fa-play" aria-hidden="true"></i><i class="fa fa-pause" aria-hidden="true"></i></button>
+                <span class="mhs-clock" data-player="clock"></span>
+                <button type="button" class="btn btn-secondary btn-sm" data-player="sound" aria-pressed="true" title="{{#str}}player_sound, mod_hotspot{{/str}}" aria-label="{{#str}}player_sound, mod_hotspot{{/str}}"><i class="fa fa-volume-up" aria-hidden="true"></i></button>
+                <button type="button" class="btn btn-secondary btn-sm" data-player="captions" aria-pressed="false">{{#str}}player_captions, mod_hotspot{{/str}}</button>
+                <select class="form-control form-control-sm mhs-speed" data-player="speed" aria-label="{{#str}}player_speed, mod_hotspot{{/str}}">
+                    <option value="0.5">0.5x</option>
+                    <option value="0.75">0.75x</option>
+                    <option value="1" selected>1x</option>
+                    <option value="1.25">1.25x</option>
+                    <option value="1.5">1.5x</option>
+                    <option value="2">2x</option>
+                </select>
+            </div>
+        </div>
+    {{/plays}}
+</div>

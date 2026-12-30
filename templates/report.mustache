@@ -1,0 +1,94 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_hotspot/report
+
+    Figures for each pin, and the same figures on the file.
+
+    Example context (json):
+    {
+        "cmid": 12,
+        "contextid": 40,
+        "pdfjs": "https://example.com/mod/hotspot/thirdparty/pdfjs/",
+        "learners": 30,
+        "hasrows": true,
+        "haspages": true,
+        "rows": [
+            {
+                "id": 7,
+                "title": "Left ventricle",
+                "pagenum": 3,
+                "viewed": 24,
+                "skipped": 6,
+                "percent": 80,
+                "hascheck": true,
+                "passed": 20,
+                "failed": 9,
+                "hits": 12,
+                "misses": 8
+            }
+        ]
+    }
+}}
+<p>{{#str}}report_intro, mod_hotspot, {{learners}}{{/str}}</p>
+{{^hasrows}}<div class="alert alert-info">{{#str}}no_pins, mod_hotspot{{/str}}</div>{{/hasrows}}
+{{#hasrows}}
+    <div class="mhs-app" data-region="mhs-report" data-cmid="{{cmid}}" data-contextid="{{contextid}}" data-pdfjs="{{pdfjs}}">
+        <div class="mhs-bar">
+            <div class="mhs-tabs" role="group" aria-label="{{#str}}report_figure, mod_hotspot{{/str}}">
+                <button type="button" class="mhs-tab" data-figure="viewed" aria-pressed="true">{{#str}}report_viewed, mod_hotspot{{/str}}</button>
+                <button type="button" class="mhs-tab" data-figure="skipped" aria-pressed="false">{{#str}}report_skipped, mod_hotspot{{/str}}</button>
+                <button type="button" class="mhs-tab" data-figure="failed" aria-pressed="false">{{#str}}report_failed, mod_hotspot{{/str}}</button>
+                <button type="button" class="mhs-tab" data-figure="misses" aria-pressed="false">{{#str}}report_misses, mod_hotspot{{/str}}</button>
+            </div>
+        </div>
+        <section class="mhs-card mhs-main" aria-label="{{#str}}report_map, mod_hotspot{{/str}}">
+            <div class="mhs-panes" data-region="panes"><p class="mhs-facts" data-region="loading">{{#str}}loading, core{{/str}}</p></div>
+        </section>
+        <div class="mhs-tablebox" tabindex="0" role="region" aria-label="{{#str}}page_report, mod_hotspot{{/str}}">
+            <table class="table mhs-table">
+                <thead>
+                    <tr>
+                        <th scope="col">{{#str}}pin, mod_hotspot{{/str}}</th>
+                        {{#haspages}}<th scope="col">{{#str}}page, mod_hotspot{{/str}}</th>{{/haspages}}
+                        <th scope="col">{{#str}}report_viewed, mod_hotspot{{/str}}</th>
+                        <th scope="col">{{#str}}report_skipped, mod_hotspot{{/str}}</th>
+                        <th scope="col">{{#str}}report_passed, mod_hotspot{{/str}}</th>
+                        <th scope="col">{{#str}}report_failed, mod_hotspot{{/str}}</th>
+                        <th scope="col">{{#str}}report_hits, mod_hotspot{{/str}}</th>
+                        <th scope="col">{{#str}}report_misses, mod_hotspot{{/str}}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#rows}}
+                        <tr data-pin="{{id}}" data-viewed="{{viewed}}" data-skipped="{{skipped}}" data-failed="{{failed}}" data-misses="{{misses}}">
+                            <th scope="row">{{title}}</th>
+                            {{#haspages}}<td>{{pagenum}}</td>{{/haspages}}
+                            <td><span class="mhs-meter" aria-hidden="true"><span style="width: {{percent}}%"></span></span> {{viewed}} ({{percent}} %)</td>
+                            <td>{{skipped}}</td>
+                            <td>{{#hascheck}}{{passed}}{{/hascheck}}{{^hascheck}}-{{/hascheck}}</td>
+                            <td>{{#hascheck}}{{failed}}{{/hascheck}}{{^hascheck}}-{{/hascheck}}</td>
+                            <td>{{hits}}</td>
+                            <td>{{misses}}</td>
+                        </tr>
+                    {{/rows}}
+                </tbody>
+            </table>
+        </div>
+        <p class="mhs-facts">{{#str}}report_help, mod_hotspot{{/str}}</p>
+    </div>
+{{/hasrows}}

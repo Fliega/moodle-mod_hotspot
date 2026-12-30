@@ -1,0 +1,83 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_hotspot/outline
+
+    List of pins. It offers everything that the pins on the file offer.
+
+    Example context (json):
+    {
+        "hasgroups": true,
+        "groups": [
+            {
+                "name": "Tour steps",
+                "items": [
+                    {
+                        "key": "p7",
+                        "label": "2",
+                        "title": "Left ventricle",
+                        "color": "#b91c1c",
+                        "ink": "#ffffff",
+                        "where": "Page 3",
+                        "badgename": "Exam key",
+                        "isactive": true,
+                        "viewed": true,
+                        "locked": false,
+                        "own": false
+                    }
+                ]
+            }
+        ],
+        "hasfound": true,
+        "found": [{"pagenum": 2, "line": 0, "side": "primary", "where": "Page 2", "snippet": "the left ventricle"}],
+        "nothing": false
+    }
+}}
+{{#groups}}
+    <h4 class="mhs-subtitle">{{name}}</h4>
+    <ul class="mhs-list">
+        {{#items}}
+            <li>
+                <button type="button" class="mhs-entry{{#isactive}} mhs-active{{/isactive}}" data-open="{{key}}"{{#isactive}} aria-current="true"{{/isactive}}>
+                    <span class="mhs-dot{{#own}} mhs-own{{/own}}" style="--mhs-pin: {{color}}; --mhs-ink: {{ink}}" aria-hidden="true">{{label}}</span>
+                    <span class="mhs-entrytext">
+                        <span>{{title}}</span>
+                        <span class="mhs-facts">
+                            {{#badgename}}<span class="mhs-badge">{{badgename}}</span>{{/badgename}}
+                            {{#where}}<span>{{where}}</span>{{/where}}
+                        </span>
+                    </span>
+                    {{#locked}}<i class="fa fa-lock" role="img" aria-label="{{#str}}locked, mod_hotspot{{/str}}" title="{{#str}}locked, mod_hotspot{{/str}}"></i>{{/locked}}
+                    {{^locked}}{{#viewed}}<i class="fa fa-check" role="img" aria-label="{{#str}}opened, mod_hotspot{{/str}}" title="{{#str}}opened, mod_hotspot{{/str}}"></i>{{/viewed}}{{/locked}}
+                </button>
+            </li>
+        {{/items}}
+    </ul>
+{{/groups}}
+{{#hasfound}}
+    <h4 class="mhs-subtitle">{{#str}}search_document, mod_hotspot{{/str}}</h4>
+    <ul class="mhs-list">
+        {{#found}}
+            <li>
+                <button type="button" class="mhs-entry" data-goto="{{pagenum}}" data-line="{{line}}" data-side="{{side}}">
+                    <span class="mhs-entrytext"><strong>{{where}}</strong> <span>{{snippet}}</span></span>
+                </button>
+            </li>
+        {{/found}}
+    </ul>
+{{/hasfound}}
+{{#nothing}}<p class="mhs-facts">{{#str}}search_nothing, mod_hotspot{{/str}}</p>{{/nothing}}
