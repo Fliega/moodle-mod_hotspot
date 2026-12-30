@@ -6,7 +6,7 @@ Copy this file before you tick anything. The numbers of the cases stay the same;
 
 ## Setup
 
-- A test site with Moodle 4.5 to 5.3 on PostgreSQL or MariaDB. Never use a production site: the script below creates accounts.
+- A test site with Moodle 4.5 to 5.3 on PostgreSQL, MariaDB or MySQL. Never use a production site: the script below creates accounts.
 - *Site administration > Development > Debugging*: level DEVELOPER, messages displayed.
 - Course completion and the filter MathJax switched on.
 
@@ -144,6 +144,8 @@ Use the developer tools of the browser to block requests or to switch the networ
 - [ ] TP-91 The server accepts the request but does not answer. After 30 seconds the same message appears.
 - [ ] TP-92 Write a private pin, end the session in another tab, save. The browser asks before the page is left.
 - [ ] TP-93 Open pins without a network. The texts that are already loaded can be read, and a note says that progress is not saved.
+- [ ] TP-105 Empty the browser cache, open the activity and switch the network off while the page is still loading. "No connection" appears.
+  Switch it on and load the page again: pins, private pins and "Test me" work. Case of version 1.0.2.
 - [ ] TP-94 A PDF file that is damaged: the page says that the file cannot be shown, and the texts of the pins can be read.
 
 ## Display
