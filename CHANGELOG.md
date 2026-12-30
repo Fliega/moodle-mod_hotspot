@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2
+
+- A short loss of the connection just after a page was opened could leave the page half built without a message, or show an empty error later. The page now loads all it needs at the start and says when the server does not answer.
+
 ## 1.0.1
 
 - Browser tests: the editor page is checked for accessibility with the plain text area, because the text editor of Moodle 5.0 breaks a rule itself. The plugin works as in 1.0.0.

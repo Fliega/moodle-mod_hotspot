@@ -22,7 +22,6 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-import {prefetchStrings, prefetchTemplates} from 'core/prefetch';
 import {getString} from 'core/str';
 import {renderForPromise, replaceNodeContents} from 'core/templates';
 import {add as addToast} from 'core/toast';
@@ -37,12 +36,11 @@ import * as Repository from 'mod_hotspot/repository';
 import Seminar from 'mod_hotspot/seminar';
 import SelfTest from 'mod_hotspot/selftest';
 import {Branching, Explore, Tour} from 'mod_hotspot/tour_player';
-import {debounce, fold, make, run, tellUnsaved} from 'mod_hotspot/util';
+import {debounce, fold, make, preload, run, tellUnsaved} from 'mod_hotspot/util';
 
-/** Fetched in the background, so that pins open at once and also after the connection is lost. */
+/** Needed by later steps, so that pins open at once and also after the connection is lost. */
 const LATER = {
-    templates: ['inspector', 'inspector_empty', 'note_form', 'outline', 'test_feedback', 'test_result', 'test_tasks']
-        .map((name) => `mod_hotspot/${name}`),
+    templates: ['inspector', 'inspector_empty', 'note_form', 'outline', 'test_feedback', 'test_result', 'test_tasks'],
     strings: [
         'check_empty', 'check_wrong', 'link_copied', 'link_copy', 'note_delete', 'note_place', 'progress', 'step', 'test_find',
     ],
@@ -117,11 +115,9 @@ class Viewer {
     /** Loads everything. */
     async start() {
         watchSize(this.root);
-        prefetchTemplates(LATER.templates);
-        prefetchStrings('mod_hotspot', LATER.strings);
-        prefetchStrings('core', ['changessaved', 'delete']);
+        const later = preload(LATER.templates, LATER.strings);
         this.words = await loadWords();
-        await this.load();
+        await Promise.all([this.load(), later]);
         this.state.layers.filter((layer) => !layer.visible).forEach((layer) => this.hidden.add(layer.id));
         this.panes = await openPanes(this.region('panes'), this.state.media, this.config);
         this.panes.forEach((pane) => pane.on('pin', (key) => run(() => this.open(key))));

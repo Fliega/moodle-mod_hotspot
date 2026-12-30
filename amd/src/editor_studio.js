@@ -36,7 +36,7 @@ import {cancel, pick} from 'mod_hotspot/capture';
 import {showHandles} from 'mod_hotspot/handles';
 import {build, loadWords} from 'mod_hotspot/model';
 import * as Repository from 'mod_hotspot/repository';
-import {escapeText, run, waitForPerson} from 'mod_hotspot/util';
+import {escapeText, preload, run, waitForPerson} from 'mod_hotspot/util';
 import {openPanes, watchSize} from 'mod_hotspot/viewer';
 
 const COLORS = ['#1d4ed8', '#b91c1c', '#15803d', '#7e22ce', '#b45309', '#0e7490', '#be185d', '#4d7c0f'];
@@ -69,7 +69,9 @@ class Studio {
     /** Loads everything. */
     async start() {
         watchSize(this.root);
+        const later = preload(['editor_lists'], ['discard', 'discard_confirm']);
         this.words = await loadWords();
+        await later;
         this.handlewords = {
             move: await getString('handle_move', 'mod_hotspot'),
             corner: await getString('handle_corner', 'mod_hotspot'),

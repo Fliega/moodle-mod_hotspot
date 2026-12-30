@@ -70,12 +70,12 @@ servers.
 | Moodle | 4.5 LTS to 5.3 LTS |
 | PHP | 8.1 or later, as required by the Moodle release |
 | Databases | PostgreSQL, MariaDB and MySQL 8.4 (tested) |
-| Release | 1.0.1 (stable) |
+| Release | 1.0.2 (stable) |
 | Dependencies | None. PDF.js is included. |
 
 ## Quality
 
-| What | How much (version 1.0.1) |
+| What | How much (version 1.0.2) |
 | --- | --- |
 | Unit tests | 79 tests with 275 checks, on Moodle 4.5 and 5.3, each with PostgreSQL, MariaDB and MySQL 8.4, and on 5.0 with PostgreSQL |
 | Browser tests | 16 scenarios with 288 steps, on Moodle 4.5 and 5.3, each in Chrome and Firefox, and on 5.0 in Chrome |

@@ -22,6 +22,7 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+import TemplateLoader from 'core/local/templates/loader';
 import {exception as showException} from 'core/notification';
 import Pending from 'core/pending';
 import {getStrings} from 'core/str';
@@ -74,6 +75,32 @@ export const tellUnsaved = async() => {
     }
 };
 
+/** Dialogs and messages of Moodle */
+const DIALOGS = ['core/modal', 'core/modal_backdrop', 'core/modal_delete_cancel', 'core/modal_save_cancel',
+    'core/local/toast/message'];
+
+/**
+ * Loads what later steps need. Moodle keeps a failed request for good, so a short outage after the start would break
+ * these steps until the page is loaded again.
+ *
+ * @param {String[]} templates Names without the component
+ * @param {String[]} strings Keys of this plugin
+ * @returns {Promise}
+ */
+export const preload = (templates, strings) => Promise.all([
+    ...templates.map((name) => `mod_hotspot/${name}`).concat(DIALOGS).map((name) => TemplateLoader.cachePartials(name)),
+    getStrings(strings.map((key) => ({key, component: 'mod_hotspot'}))
+        .concat(['cancel', 'changessaved', 'delete'].map((key) => ({key, component: 'core'})))),
+]);
+
+/**
+ * Whether an error says that the server did not answer. Requests of Moodle itself then end without code and message.
+ *
+ * @param {*} error
+ * @returns {Boolean}
+ */
+const isLost = (error) => error instanceof ConnectionError || !(error?.errorcode || error?.message);
+
 /** Actions that are being worked on */
 const active = new Set();
 
@@ -89,7 +116,7 @@ export const run = async(work) => {
     try {
         return await work();
     } catch (error) {
-        const words = error instanceof ConnectionError ? await connectionWords : null;
+        const words = isLost(error) ? await connectionWords : null;
         if (words) {
             showLost(words[0], words[1], words[2]);
         } else {
