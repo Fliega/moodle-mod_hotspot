@@ -1,4 +1,4 @@
-# Listing for the Moodle plugins directory
+# Listing for the Moodle Marketplace
 
 ## Name
 
@@ -6,78 +6,62 @@ Interactive Hotspot
 
 ## Short summary
 
-Clickable hotspots on images, PDF files, videos, audio and source code. A Moodle activity of its own that needs no H5P, with guided tours, questions, a self-test and a report. Imports H5P image hotspots.
+Clickable hotspots on images, PDF files, videos, audio and source code. A Moodle activity with guided tours, questions, a self-test and a report for teachers. Needs no H5P, but imports H5P image hotspots. Moodle 4.5 to 5.3.
 
 ## Description
 
-Interactive Hotspot is a Moodle activity for explaining a file at the exact place. Upload a picture, a PDF, a video, a recording or a source file, put hotspots on it, and students click them to read, answer and practise. It is a standalone activity and does not need H5P.
+Line 37 of the program. Clause 9 on page 4. The small valve at the bottom left of the drawing. Minute 2:14 of the recording. A lot of teaching is about one exact place, and a text below the picture is a poor way to point at it.
 
-### If you know H5P image hotspots
+Interactive Hotspot is a Moodle activity in which you put pins on a file and write what matters at each one. The file can be a picture, a PDF, a video, a recording or a piece of source code. Learners open the pins in any order, or follow them as a tour.
 
-H5P image hotspots put information on one picture. Interactive Hotspot starts from the same idea and adds:
+**One drawing of a pump, three lessons**
 
-- More kinds of files: PDF files with many pages, video, audio and source code, not only pictures
-- Two files side by side, for example an X-ray image before and after treatment, or a contract and its draft
-- Areas and line ranges as well as points, sorted in coloured layers
-- Guided tours, decision paths, and questions that come before the explanation
-- A self-test in which students have to find the right place
-- Private notes, a printable study sheet, and a seminar with a heatmap
-- A report that shows on the file itself what was opened, skipped or not found
+You upload the drawing and put ten pins on it: inlet, impeller, shaft seal and so on. For the shaft seal you add a question that has to be answered before the text opens.
 
-Existing H5P image hotspots can be imported, from activities of the course or from .h5p files. Each one becomes an Interactive Hotspot with its picture and texts, and the H5P original stays as it is.
+In the first lesson, the class explores. The activity counts as complete when somebody has opened 80 percent of the pins, which is 8 of 10.
 
-### Examples
+At home they choose "Test me". The page says "Find: shaft seal", and they click on the drawing. They have three attempts, and a hint if you wrote one. At the end they see which places to look at again.
 
-- Biology: label a heart, then let students find the left ventricle themselves
-- Law: explain the clauses of a contract, page by page
-- Programming: comment on lines of code and ask for the faulty one
-- Languages and music: mark moments in a recording
-- Engineering: lead a tour through the drawing of a machine
+Before the third lesson you open the report. It shows on the drawing itself that nearly everybody opened the impeller and hardly anybody the small valve. Now you know where to begin. The report has no names.
 
-### What students can do
+**Can I use it in a lecture or seminar?**
 
-- Explore the pins in any order, or follow a guided tour that turns pages and moves the picture along
-- Answer a question before the explanation opens
-- Test themselves with "Test me": find the turbine, the clause or the faulty line, with three attempts and hints
-- Follow a decision path in which each choice leads to another pin
-- Add private pins with their own notes and print a study sheet with a picture of each place
-- Search in the pins and in the text of PDF files
+Yes. There is a full screen view with a pointer. For a discussion, let everybody place one pin on the text where they think the argument fails. Nobody sees the pins of the others until you show them all at once.
 
-### What teachers can do
+**Do I need H5P for this?**
 
-- Draw points, rectangles and polygons, mark lines of code, and group pins in coloured layers
-- Lead a seminar: everybody places a pin without seeing the others, then a heatmap shows all of them
-- Present in full screen with pointer and spotlight
-- Share a link that opens one pin on the right page, for a forum post or slides
-- See in the report which pins were opened, skipped, answered wrongly or not found
-- Turn pins into quiz questions: multiple choice, numerical, short answer, and drag and drop onto image
+No, and no other plugin either. If you know the image hotspots of H5P, the idea will be familiar. If you have some already, "Import H5P image hotspots" in the course navigation copies them. The originals are not changed.
 
-### Accessibility
+**And marks?**
 
-Every pin is also an entry in a list next to the file, so the activity can be used without seeing or clicking the picture. All functions, drawing included, work with the keyboard. The main pages pass the automatic checks for WCAG 2.2 AA. An audit by a person has not been done yet.
+The activity gives none, and "Test me" is practice: the places can be looked up. But you can turn pins into quiz questions. Multiple choice, short answer, numerical, and drag and drop onto the picture go into the question bank, where you can edit them.
 
-### Quick start
+**Which files cause trouble?**
 
-1. Install the plugin. There are no site settings.
-2. Add the activity Interactive Hotspot to a course and upload a file.
-3. Open Edit pins, draw on the file, and enter title and text.
-4. Choose Preview to see the page of the students.
+Links to video platforms do not work; the video has to be uploaded. A scanned PDF can have pins, but its text cannot be searched. Source files can have up to 500 KB. An activity takes up to 500 pins. The Moodle app opens it in the browser.
 
-### Permissions
+**Without a mouse**
 
-By default, students read pins, add private pins and take part in seminars. Teachers without editing rights see the report. Editing teachers and managers edit pins, lead seminars, import and export. Guests can read if the course allows it.
+Every pin is also in a list beside the file, so nobody has to hit a small point. All functions work with the keyboard, for teachers as well. No person with a screen reader has tried it yet, and neither have real phones or Safari itself been tried. In a trial course with 60 learners and 811 pins, the pages opened in 0.4 to 1.4 seconds.
 
-### Privacy and GDPR
+**Your first pin**
 
-The plugin stores which pins a student opened, the results of questions and self-tests, private pins and seminar pins. Private pins are visible to their owner only, the report shows no names, and seminar pins appear without names. The Moodle Privacy API is implemented with export and deletion. No data is sent to other servers, and no AI service is involved.
+Install the plugin; there is nothing to configure. Add the activity Interactive Hotspot to a course and upload a picture. Choose Edit pins, click on the picture, write a title and a sentence, and save. Preview shows it as learners see it. Editing teachers make the pins, and teachers without editing rights can open the report.
 
-### Limits
+**What it remembers about learners**
 
-- The activity has no grade. Export the pins to the question bank if you need grades.
-- "Test me" is for practice, not for exams.
-- Videos have to be uploaded. Links to video platforms are not supported.
-- Scanned PDF files can be used, but their text cannot be searched.
-- The Moodle App opens the activity in the browser.
+Which pins they opened, how they did in questions and self-tests, and the private pins they made as notes. Nobody else sees these private pins in the activity. All of it is included when Moodle exports or deletes the data of a person. The plugin sends nothing to other servers.
+
+## Pictures
+
+The first picture is the header drawing of the README as a still PNG. The others are screenshots of a running Moodle, in this order:
+
+1. Interactive Hotspot. A volcano cut open, with four numbered pins. The crater is open and explained; the side vent was not found in three attempts of the self-test.
+2. A drawing of a power plant with five numbered places. The steam turbine is open, with an explanation and a formula beside it.
+3. The self-test: the learner has to find the steam turbine in the same picture without labels, and gets a hint after a wrong click.
+4. The editor: draw points, rectangles or shapes on the picture and add text, a layer and a question to each of them.
+5. The report shows as warm colours on the picture and as numbers how many learners opened each place and who found it in the self-test.
+6. Two versions of a contract side by side, with marked clauses that belong together and an explanation of the difference.
 
 ## Tags
 
