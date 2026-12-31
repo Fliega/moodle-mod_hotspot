@@ -10,7 +10,7 @@ Clickable hotspots on images, PDF files, videos, audio and source code. A Moodle
 
 ## Description
 
-`Activity` `mod/hotspot`
+`Activity [mod/hotspot]`
 
 Put pins on a picture, a PDF, a video or a piece of code, and explain each place. Learners open the pins or follow them as a tour. The Moodle activity needs no other plugin, not even H5P.
 
