@@ -87,6 +87,12 @@ class layers {
             return $id;
         }
         $layers = self::all($hotspotid);
+        foreach ($layers as $layer) {
+            // Sent again, because the answer to the first request was lost on its way.
+            if ($layer->name === $row->name && $layer->color === $row->color) {
+                return (int) $layer->id;
+            }
+        }
         if (count($layers) >= self::MAX) {
             throw new \moodle_exception('error_limit', 'mod_hotspot', '', self::MAX);
         }

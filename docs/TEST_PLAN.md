@@ -54,6 +54,18 @@ php admin/tool/behat/cli/run.php --tags=@mod_hotspot
 php admin/tool/behat/cli/run.php --tags=@mod_hotspot --name="A decision path leads to different ends"
 ```
 
+The JavaScript tests run in the folder of the plugin with Node 22.15 or newer, without Moodle:
+
+```bash
+node --test 'tests/js/*.test.mjs'
+```
+
+| Tests | What they cover |
+|---|---|
+| `tests/*_test.php` | Services, rights, groups, completion, import, export, backup of edited files |
+| `tests/js` | Viewer, editor, seminar and export when the server refuses, hangs or is down, and when the login has ended |
+| `tests/behat` | Pages in a browser. `login.feature` ends the session on the page |
+
 All tests pass without skipped tests. On Moodle 5.3, PHPUnit reports deprecations about annotations in comments. Moodle 4.5 still
 needs these annotations. Style checks run with `moodle-plugin-ci`, as in `.github/workflows/ci.yml`.
 
@@ -88,6 +100,12 @@ needs these annotations. Style checks run with `moodle-plugin-ci`, as in `.githu
 - [ ] TP-29 Replace the file of an activity with pins. The pins stay and can be moved.
 - [ ] TP-30 A narrow rectangle around one line of text: the number stands beside the line and does not cover it. On squares it stands
       in the middle.
+- [ ] TP-31 Give "Power plant" the file `buffer.py` instead of its image, open it as a learner, then put the image back. The page opens
+      with all pins each time, and every pin can be moved in the editor. (Automatic: `changes_test.php`)
+- [ ] TP-32 Delete the video file of an activity on the server. The page says that the file cannot be shown, and the texts of the pins
+      can be read. (Automatic: `viewer.test.mjs`)
+- [ ] TP-33 Slow the network down so much that a video needs 20 seconds. The page opens after 15 seconds, and pins appear at their time
+      once the video is there. (Automatic: `viewer.test.mjs`)
 
 ## Learner
 
@@ -106,6 +124,11 @@ needs these annotations. Style checks run with `moodle-plugin-ci`, as in `.githu
 - [ ] TP-50 *Copy link* on page 88 with zoom. The link opens the same page, pin and zoom for somebody else.
 - [ ] TP-51 The activity is completed when 60 % of the pins were opened, not before.
 - [ ] TP-52 Study sheet: a pin with an open question shows the request to answer it, not its text. Print preview shows no buttons.
+- [ ] TP-53 *Test me*, double click on *Next* after each answer. Every pin is asked once. (Automatic: `viewer.test.mjs`)
+- [ ] TP-54 Names `i<n`, `List<String>`, `A & B` and `<img src=x>` for pins: complete in the list, in the text, on the study sheet and in
+      the report. (Automatic: `changes_test.php`)
+- [ ] TP-55 Seminar in two windows. The teacher starts a new round: the learner's old point is gone after *Refresh*, and a new one can be
+      placed. (Automatic: `viewer.test.mjs`)
 
 ## Teacher who edits
 
@@ -123,6 +146,14 @@ needs these annotations. Style checks run with `moodle-plugin-ci`, as in `.githu
 - [ ] TP-70 Duplicate the activity, back it up and restore it in another course. Pins, links, choices, layers and files are there.
       Without user data, no private pins are.
 - [ ] TP-71 Reset the course with the option for this activity. Progress and private pins are gone, the teacher's pins stay.
+- [ ] TP-72 Completion at 100 %, a learner has opened all pins but one. Delete this one: the activity is complete for the learner.
+      (Automatic: `changes_test.php`)
+- [ ] TP-73 Import an H5P package whose image is a `.bmp` file. It is refused with a reason, and the course has no new activity.
+      (Automatic: `exchange_test.php`)
+- [ ] TP-74 Export a pin with the title `p<0.05` and a text of three lines from the plain text area. The question has the whole name and
+      three lines. (Automatic: `exchange_test.php`)
+- [ ] TP-75 Unpack a backup, write words instead of numbers into `hotspot.xml`, pack and restore it. The copy opens. (Automatic:
+      `restore_test.php`)
 
 ## Roles and access
 
@@ -141,12 +172,22 @@ Use the developer tools of the browser to block requests or to switch the networ
 
 - [ ] TP-90 Write a private pin, switch the network off, save. "No connection" appears and the text stays. Switch it on and save: there
       is exactly one pin. *Automatic: learner.feature*
-- [ ] TP-91 The server accepts the request but does not answer. After 30 seconds the same message appears.
-- [ ] TP-92 Write a private pin, end the session in another tab, save. The browser asks before the page is left.
+- [ ] TP-91 The server accepts the request but does not answer. After 30 seconds the same message appears, and *Save* can be pressed again.
+      *Automatic: viewer.test.mjs*
+- [ ] TP-92 Write a private pin, log out in another tab, save. "Your login has ended" appears at the top of the
+      window, also when the page is scrolled, and the text stays. Log in again in the other tab and save: there is exactly one pin. The
+      same with a pin in the editor. *Automatic: login.feature*
 - [ ] TP-93 Open pins without a network. The texts that are already loaded can be read, and a note says that progress is not saved.
 - [ ] TP-105 Empty the browser cache, open the activity and switch the network off while the page is still loading. "No connection" appears.
   Switch it on and load the page again: pins, private pins and "Test me" work. Case of version 1.0.2.
 - [ ] TP-94 A PDF file that is damaged: the page says that the file cannot be shown, and the texts of the pins can be read.
+- [ ] TP-95 The same as TP-92, but somebody else logs in in the other tab. The pin is not saved in the name of this person.
+      (Automatic: `viewer.test.mjs`)
+- [ ] TP-96 Two teachers have the editor open. One deletes a pin, the other then deletes it as well: no error. (Automatic:
+      `studio.test.mjs`)
+- [ ] TP-97 Switch the network off, press *Undo*. A message appears. Switch it on and press *Undo* again: the step is undone.
+- [ ] TP-98 Log out in another tab, then press *Cancel* on the pages for import and export and log in. The same page of the same course
+      or activity opens. *Automatic: login.feature*
 
 - [ ] TP-106 Change the title of a pin in the editor, switch the network off and press *Save changes*. "No connection" appears and the
       title stays in the form. Switch the network on and press *Save changes* again: the pin has the new title. Case of version 1.0.3.

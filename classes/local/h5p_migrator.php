@@ -106,7 +106,7 @@ class h5p_migrator {
         global $CFG, $DB;
         require_once($CFG->dirroot . '/course/modlib.php');
         $image = $this->path('content/' . ($this->content['image']['path'] ?? ''));
-        if (!$image || !str_starts_with(mime_content_type($image), 'image/')) {
+        if (!$image || !media::is_image($image)) {
             throw new \moodle_exception('error_h5pimage', 'mod_hotspot');
         }
         $info = (object) [
@@ -130,7 +130,18 @@ class h5p_migrator {
         ];
         $info = add_moduleinfo($info, $course);
         $activity = activity::from_cmid((int) $info->coursemodule);
-        $this->add_pins($activity);
+        try {
+            $this->add_pins($activity);
+        } catch (\Throwable $e) {
+            // The page reports the package as left out, so no half of it may stay in the course.
+            $actions = \core_courseformat\formatactions::cm($course);
+            if (method_exists($actions, 'delete')) {
+                $actions->delete((int) $activity->cm->id);
+            } else {
+                course_delete_module($activity->cm->id);
+            }
+            throw $e;
+        }
         return $activity;
     }
 

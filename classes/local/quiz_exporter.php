@@ -230,6 +230,8 @@ class quiz_exporter {
             $feedback .= "<{$kind}feedback format=\"html\">" . self::cdata(get_string($kind . 'feedbackdefault', 'question'))
                 . "</{$kind}feedback>";
         }
+        // Moodle removes tags from the names of questions, and "p<0.05" would end at the sign. With a space it is none.
+        $name = preg_replace('~<(?=\S)~', '< ', $name);
         return "<question type=\"$type\"><name>" . self::cdata($name) . '</name><questiontext format="html">' . self::cdata($text)
             . $files . '</questiontext><defaultgrade>1</defaultgrade><penalty>0.3333333</penalty>'
             . $feedback . $body . '</question>';
@@ -332,7 +334,12 @@ class quiz_exporter {
         foreach ($others as $other) {
             $body .= self::answer(0, s($other));
         }
-        $text = '<p>' . get_string('export_what', 'mod_hotspot') . '</p>' . $pin->content;
+        $content = (string) $pin->content;
+        if ((int) $pin->contentformat !== (int) FORMAT_HTML) {
+            // Written in the plain text area. As HTML, "p<0.05" would be cut and the lines would run together.
+            $content = format_text($content, (int) $pin->contentformat, ['context' => $this->activity->context, 'filter' => false]);
+        }
+        $text = '<p>' . get_string('export_what', 'mod_hotspot') . '</p>' . $content;
         return self::question('multichoice', $title, $text, $files, $body);
     }
 

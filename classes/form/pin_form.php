@@ -411,8 +411,10 @@ class pin_form extends \core_form\dynamic_form {
         foreach ($values['branchlabel'] ?? [] as $index => $label) {
             $branches[] = ['label' => $label, 'target' => $values['branchtarget'][$index] ?? 0];
         }
-        $pin = (new pins($this->activity()))->save((int) $values['pinid'], self::place_data($values) + [
-            'title' => $values['title'],
+        $pins = new pins($this->activity());
+        $place = self::place_data($values) + ['title' => $values['title']];
+        $id = (int) $values['pinid'] ?: $pins->find_recent($place);
+        $pin = $pins->save($id, $place + [
             'layerid' => $values['layerid'],
             'badge' => $values['badge'],
             'hint' => $values['hint'],

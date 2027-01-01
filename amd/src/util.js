@@ -39,12 +39,19 @@ export const NEUTRAL = '#475569';
 /** The server did not answer, or not in a way that can be used. */
 export class ConnectionError extends Error {}
 
+/** The session has ended, and nobody has logged in again in another tab. */
+export class SessionError extends ConnectionError {}
+
 /** Loaded at the start: a server that is away cannot send them any more. */
 const connectionWords = getStrings([
     {key: 'error_connection_title', component: 'mod_hotspot'},
     {key: 'error_connection', component: 'mod_hotspot'},
     {key: 'closebuttontitle', component: 'core'},
     {key: 'error_progress', component: 'mod_hotspot'},
+    {key: 'error_session_title', component: 'mod_hotspot'},
+    {key: 'error_session', component: 'mod_hotspot'},
+    {key: 'error_gone_title', component: 'mod_hotspot'},
+    {key: 'error_gone', component: 'mod_hotspot'},
 ]).catch(() => null);
 
 /**
@@ -73,10 +80,16 @@ const showLost = (title, text, close) => {
     message.append(strong, document.createElement('br'), text);
 };
 
-/** Tells that opened pins are not recorded at the moment. */
-export const tellUnsaved = async() => {
+/**
+ * Tells that opened pins are not recorded at the moment.
+ *
+ * @param {Error} error
+ */
+export const tellUnsaved = async(error) => {
     const words = await connectionWords;
-    if (words) {
+    if (words && error instanceof SessionError) {
+        showLost(words[4], words[5], words[2]);
+    } else if (words) {
         showLost(words[0], words[3], words[2]);
     }
 };
@@ -107,6 +120,30 @@ export const preload = (templates, strings) => Promise.all([
  */
 const isLost = (error) => error instanceof ConnectionError || !(error?.errorcode || error?.message);
 
+/**
+ * Whether an error says that a pin or layer does not exist any more.
+ *
+ * @param {*} error
+ * @returns {Boolean}
+ */
+export const isGone = (error) => String(error?.errorcode).startsWith('invalidrecord');
+
+/**
+ * Shows an error in words for people.
+ *
+ * @param {*} error
+ */
+export const tell = async(error) => {
+    const words = isLost(error) || isGone(error) ? await connectionWords : null;
+    if (!words) {
+        showException(error);
+        return;
+    }
+    const at = error instanceof SessionError ? 4 : 0;
+    const [title, text] = isGone(error) ? [words[6], words[7]] : [words[at], words[at + 1]];
+    showLost(title, text, words[2]);
+};
+
 /** Actions that are being worked on */
 const active = new Set();
 
@@ -122,12 +159,7 @@ export const run = async(work) => {
     try {
         return await work();
     } catch (error) {
-        const words = isLost(error) ? await connectionWords : null;
-        if (words) {
-            showLost(words[0], words[1], words[2]);
-        } else {
-            showException(error);
-        }
+        await tell(error);
         return undefined;
     } finally {
         active.delete(action);

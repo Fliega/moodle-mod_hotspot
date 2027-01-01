@@ -48,7 +48,8 @@ class seminar {
     public function own(int $userid): ?\stdClass {
         global $DB;
         $conditions = ['hotspotid' => $this->activity->id, 'userid' => $userid, 'seminar' => 1];
-        return $DB->get_record('hotspot_pins', $conditions) ?: null;
+        $row = $DB->get_record('hotspot_pins', $conditions, '*', IGNORE_MULTIPLE);
+        return $row ? pins::fitted($row, $this->activity) : null;
     }
 
     /**
@@ -126,6 +127,7 @@ class seminar {
         }
         $points = [];
         foreach ($DB->get_records_sql("SELECT p.* $from ORDER BY p.id", $params) as $row) {
+            $row = pins::fitted($row, $this->activity);
             $geometry = text::decode($row->geometry);
             [$x, $y] = geometry_engine::centre($row->shape, $geometry);
             $points[] = [

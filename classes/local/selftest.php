@@ -43,7 +43,7 @@ class selftest {
         $near = false;
         $landed = '';
         foreach ((new pins($activity))->all() as $pin) {
-            $distance = self::distance($pin, $place);
+            $distance = self::distance($pin, $place, $activity);
             // Two pins with the same title cannot be told apart, so each of them is right.
             $wanted = $pin->title === $target->title;
             if ($wanted && $distance === 0.0) {
@@ -63,9 +63,10 @@ class selftest {
      *
      * @param \stdClass $pin
      * @param array $place
+     * @param activity $activity
      * @return float|null Null if it is on another page, side or moment
      */
-    private static function distance(\stdClass $pin, array $place): ?float {
+    private static function distance(\stdClass $pin, array $place, activity $activity): ?float {
         if ($pin->side !== $place['side'] || (int) $pin->pagenum !== $place['pagenum']) {
             return null;
         }
@@ -78,8 +79,9 @@ class selftest {
         if ($pin->timestart !== null && !self::is_moment($pin, $place['time'])) {
             return null;
         }
-        if ($place['line'] === -1) {
-            // A recording without a picture has only a time.
+        $type = $pin->side === 'secondary' ? $activity->record->mediatype2 : $activity->record->mediatype;
+        if ($type === 'audio') {
+            // A recording without a picture has only a time. The kind of file decides, not what the browser says.
             return 0.0;
         }
         return geometry_engine::distance($pin->shape, $geometry, $place['x'], $place['y'], $place['ratio']);

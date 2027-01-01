@@ -121,6 +121,17 @@ class behat_mod_hotspot extends behat_base {
     }
 
     /**
+     * Ends the session of a user, as after a long break.
+     *
+     * @When the session of :username ends for the hotspot page
+     * @param string $username
+     */
+    public function the_session_ends(string $username): void {
+        global $DB;
+        \core\session\manager::destroy_user_sessions($DB->get_field('user', 'id', ['username' => $username], MUST_EXIST));
+    }
+
+    /**
      * Lets every request of the page fail, or lets them through again.
      *
      * @When /^the server is (?P<state>away|back) for the hotspot page$/
@@ -147,5 +158,32 @@ class behat_mod_hotspot extends behat_base {
                 }, 10);
             };
         })()");
+    }
+
+    /**
+     * Checks that a lost connection or login is told at the top of the window, wherever somebody has scrolled to.
+     *
+     * @Then the message about the lost connection should be at the top of the window
+     */
+    public function the_message_is_at_the_top(): void {
+        $top = $this->evaluate_script("document.querySelector('.mhs-lost').getBoundingClientRect().top");
+        if ($top < 0 || $top > 150) {
+            throw new ExpectationException("The message is $top pixels below the top of the window.", $this->getSession());
+        }
+    }
+
+    /**
+     * Opens a page of an activity by its address: | questions | idnumber or name of the activity |
+     *
+     * @param string $type Page
+     * @param string $identifier Activity
+     * @return moodle_url
+     */
+    protected function resolve_page_instance_url(string $type, string $identifier): moodle_url {
+        if (strtolower($type) !== 'questions') {
+            throw new Exception("Unknown page: $type");
+        }
+        $cm = $this->get_course_module_for_identifier($identifier);
+        return new moodle_url('/mod/hotspot/questions.php', ['id' => $cm->id]);
     }
 }

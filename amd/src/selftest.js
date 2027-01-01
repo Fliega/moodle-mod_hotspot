@@ -116,9 +116,19 @@ export default class SelfTest extends Explore {
     async wait(task) {
         const panes = this.viewer.panes;
         const place = await pick(panes, (pane) => (pane.type === 'code' ? 'line' : 'point'));
-        if (place && this.tasks[this.at] === task && task.status === 'open') {
+        if (place && this.isAsking(task)) {
             await run(() => this.check(task, place));
         }
+    }
+
+    /**
+     * Whether a place is still looked for.
+     *
+     * @param {Object} task
+     * @returns {Boolean}
+     */
+    isAsking(task) {
+        return this.tasks[this.at] === task && task?.status === 'open';
     }
 
     /**
@@ -144,8 +154,14 @@ export default class SelfTest extends Explore {
             });
         } catch (error) {
             // An attempt without an answer does not count.
-            this.wait(task);
+            if (this.isAsking(task)) {
+                this.wait(task);
+            }
             throw error;
+        }
+        if (!this.isAsking(task)) {
+            // The place was shown, or the test was left, before the answer came.
+            return;
         }
         task.tries++;
         if (result.hit || task.tries >= ATTEMPTS) {
@@ -194,6 +210,11 @@ export default class SelfTest extends Explore {
      * @param {String} action
      */
     async act(action) {
+        const current = this.tasks[this.at];
+        if (['test-next', 'test-skip'].includes(action) && this.isAsking(current) === (action === 'test-next')) {
+            // The second click of a double click: the next place is asked for already, or this one is shown already.
+            return;
+        }
         if (action === 'test-next') {
             this.at++;
             this.viewer.active = '';

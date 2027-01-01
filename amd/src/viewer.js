@@ -461,7 +461,7 @@ class Viewer {
             window.console.warn(error);
             if (!this.isWarned) {
                 this.isWarned = true;
-                await tellUnsaved();
+                await tellUnsaved(error);
             }
         }
     }

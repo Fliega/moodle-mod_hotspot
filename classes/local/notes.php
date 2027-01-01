@@ -64,7 +64,8 @@ class notes {
      */
     public function all(): array {
         global $DB;
-        return $DB->get_records('hotspot_pins', $this->conditions(), 'pagenum, timestart, id');
+        $rows = $DB->get_records('hotspot_pins', $this->conditions(), 'pagenum, timestart, id');
+        return array_map(fn(\stdClass $row): \stdClass => pins::fitted($row, $this->activity), $rows);
     }
 
     /**
@@ -100,6 +101,10 @@ class notes {
             if ($DB->count_records('hotspot_pins', $this->conditions()) >= self::MAX) {
                 throw new \moodle_exception('error_limit', 'mod_hotspot', '', self::MAX);
             }
+            $same = $this->find_same($row);
+            if ($same) {
+                return $same;
+            }
             foreach ($this->conditions() + ['timecreated' => $row->timemodified] as $name => $value) {
                 $row->$name = $value;
             }
@@ -107,6 +112,29 @@ class notes {
         } finally {
             $lock->release();
         }
+    }
+
+    /**
+     * Finds the same note, with the same text at the same place. The browser sends a note again when the answer to the first
+     * request was lost on its way, and then it must not be there twice.
+     *
+     * @param \stdClass $row
+     * @return int|null Id
+     */
+    private function find_same(\stdClass $row): ?int {
+        foreach ($this->all() as $id => $note) {
+            $same = true;
+            foreach (['title', 'content', 'confidence', 'side', 'shape', 'geometry'] as $name) {
+                $same = $same && (string) $note->$name === (string) $row->$name;
+            }
+            foreach (['pagenum', 'timestart', 'timeend'] as $name) {
+                $same = $same && abs((float) $note->$name - (float) $row->$name) < 0.005;
+            }
+            if ($same) {
+                return (int) $id;
+            }
+        }
+        return null;
     }
 
     /**

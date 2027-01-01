@@ -71,18 +71,19 @@ the H5P activities stay as they are.
 ## Quality
 
 <details>
-<summary>79 unit tests, and a course with 60 learners and 811 pins. Not tried on Safari, real phones or with a full class at once.</summary>
+<summary>108 unit tests, and a course with 60 learners and 811 pins. Not tried on Safari, real phones or with a full class at once.</summary>
 
 <br>
 
-| What | How much (version 1.0.3) |
+| What | How much (version 1.0.4; rows marked * are from 1.0.3) |
 |---|---|
-| Unit tests | 79 tests with 275 checks, Moodle 4.5 and 5.3, each with PostgreSQL, MariaDB and MySQL 8.4 |
-| Browser tests | 18 scenarios with 330 steps, Moodle 4.5 and 5.3, each in Chrome and Firefox, with accessibility checks (WCAG 2.2 AA) |
+| Unit tests | 108 tests with 373 checks, Moodle 4.5 and 5.3, each with PostgreSQL and MariaDB |
+| Browser tests | 21 scenarios with 400 steps in Chrome on Moodle 4.5 and 5.3, with accessibility checks (WCAG 2.2 AA); in Firefox with version 1.0.3 |
+| JavaScript tests | 36 tests in Node.js 22: ended login, lost answers, double clicks |
 | Full course (measured with 1.0.0) | 60 learners, 811 pins, a picture of 24 megapixels, a PDF file with 120 pages, 3000 lines of code; pages open in 0.4 to 1.4 seconds |
-| Access | teacher, tutor of one group, tutor without a group, learner, visitor |
-| Outages | server not reachable, silent or answering 503; session ended while a note was written |
-| Appearance | 390 to 1920 pixels wide, light and dark |
+| Access * | teacher, tutor of one group, tutor without a group, learner, visitor |
+| Outages * | server not reachable, silent or answering 503; session ended while a note was written |
+| Appearance * | 390 to 1920 pixels wide, light and dark |
 
 Of Safari, only its engine WebKit was tried, on the pages of learners. Not tested: real phones and tablets, a screen reader used
 by a person, a full class at the same moment. The [test plan](docs/TEST_PLAN.md) lets you check it on your own site.

@@ -36,6 +36,7 @@ import {cancel, pick} from 'mod_hotspot/capture';
 import {showHandles} from 'mod_hotspot/handles';
 import {build, loadWords} from 'mod_hotspot/model';
 import * as Repository from 'mod_hotspot/repository';
+import {keepLogin} from 'mod_hotspot/request';
 import {ConnectionError, escapeText, preload, reveal, run, waitForPerson} from 'mod_hotspot/util';
 import {openPanes, watchSize} from 'mod_hotspot/viewer';
 
@@ -112,6 +113,10 @@ class Studio {
         });
         // The view at the moment of saving can become the camera of the pin.
         this.region('fields').addEventListener('submit', () => this.keepCamera(), true);
+        this.form.addEventListener(this.form.events.SUBMIT_BUTTON_PRESSED, (event) => {
+            event.preventDefault();
+            run(() => this.submit());
+        });
         this.form.addEventListener(this.form.events.FORM_SUBMITTED, (event) => {
             event.preventDefault();
             run(() => this.saved(event.detail.id));
@@ -292,6 +297,7 @@ class Studio {
         this.region('form').hidden = false;
         this.region('formtitle').textContent = title;
         this.root.querySelector('[data-action="delete"]').hidden = !args.pinid;
+        await keepLogin(this.region('fields'));
         await this.form.load({cmid: this.cmid, camera: '', ...args});
         const field = this.region('fields').querySelector('[name="title"]');
         (args.pinid ? this.region('formtitle') : field).focus({preventScroll: true});
@@ -316,6 +322,17 @@ class Studio {
             field.value = JSON.stringify(pane.view());
         }
         this.lastlayer = Number(this.region('fields').querySelector('[name="layerid"]')?.value || 0);
+    }
+
+    /** Sends the form. Moodle would open the login page after the end of the login, and the text would be lost. */
+    async submit() {
+        this.form.disableButtons();
+        try {
+            await keepLogin(this.region('fields'));
+        } finally {
+            this.form.enableButtons();
+        }
+        await this.form.submitFormAjax();
     }
 
     /**
@@ -419,7 +436,15 @@ class Studio {
         const move = source.pop();
         if (move) {
             target.push(move);
-            await this.place(move.id, move[end]);
+            try {
+                await this.place(move.id, move[end]);
+            } catch (error) {
+                // The pin has not moved, so the step can be taken again.
+                target.pop();
+                source.push(move);
+                await this.refresh();
+                throw error;
+            }
         }
     }
 
@@ -456,18 +481,24 @@ class Studio {
             removeOnClose: true,
         });
         const root = modal.getRoot();
+        let isSaving = false;
         const save = (event) => {
             event.preventDefault();
             const form = root[0].querySelector('form');
-            if (form.reportValidity()) {
+            if (!isSaving && form.reportValidity()) {
+                isSaving = true;
                 run(async() => {
                     const data = new FormData(form);
-                    await Repository.saveLayer(this.cmid, {
-                        layerid: layer.id,
-                        name: data.get('name'),
-                        color: data.get('color'),
-                        visible: data.has('visible'),
-                    });
+                    try {
+                        await Repository.saveLayer(this.cmid, {
+                            layerid: layer.id,
+                            name: data.get('name'),
+                            color: data.get('color'),
+                            visible: data.has('visible'),
+                        });
+                    } finally {
+                        isSaving = false;
+                    }
                     modal.destroy();
                     await this.reload();
                     await this.updateLayers();

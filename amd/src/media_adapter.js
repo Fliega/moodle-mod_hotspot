@@ -24,6 +24,9 @@
 
 import {clamp, clock, Emitter, make} from 'mod_hotspot/util';
 
+/** @type {Number} Milliseconds to wait for a file. After that the page opens without it, so that the pins can be read. */
+const PATIENCE = 15000;
+
 /** One video or recording. */
 export default class MediaAdapter extends Emitter {
     /**
@@ -55,12 +58,22 @@ export default class MediaAdapter extends Emitter {
     /** Loads the length and the size. */
     async open() {
         await new Promise((resolve, reject) => {
-            this.player.addEventListener('loadedmetadata', resolve, {once: true});
-            this.player.addEventListener('error', () => reject(new Error(this.media.name)), {once: true});
+            // A slow server may never send the start of the file, and some phones load nothing before the first touch.
+            const timer = window.setTimeout(resolve, PATIENCE);
+            const end = (finish, value) => () => {
+                window.clearTimeout(timer);
+                finish(value);
+            };
+            this.player.addEventListener('loadedmetadata', end(resolve), {once: true});
+            this.player.addEventListener('error', end(reject, new Error(this.media.name)), {once: true});
             this.player.src = this.media.url;
         });
         this.size = {w: this.player.videoWidth || 16, h: this.player.videoHeight || 9};
-        await this.findLength();
+        if (this.player.readyState > 0) {
+            await this.findLength();
+        } else {
+            this.length = 0;
+        }
     }
 
     /** Some recordings do not know their length before they were read to the end. */
@@ -137,6 +150,16 @@ export default class MediaAdapter extends Emitter {
             press(play, !this.player.paused);
         }));
         ['timeupdate', 'seeked'].forEach((name) => this.player.addEventListener(name, update));
+        this.player.addEventListener('durationchange', () => {
+            if (Number.isFinite(this.player.duration)) {
+                // The length of a file that was late.
+                this.length = this.player.duration;
+                this.size = {w: this.player.videoWidth || 16, h: this.player.videoHeight || 9};
+                seek.max = this.length || 1;
+                update();
+                this.emit('length', this.length);
+            }
+        });
         seek.addEventListener('input', () => {
             this.player.currentTime = Number(seek.value);
         });

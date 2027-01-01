@@ -77,10 +77,14 @@ export default class Notes {
             return;
         }
         viewer.isPicking = true;
-        await viewer.setBanner(await getString('note_place', 'mod_hotspot'));
-        const place = await pick(viewer.panes, (pane) => (pane.type === 'code' ? 'line_range' : 'point'));
-        viewer.isPicking = false;
-        await viewer.setBanner('');
+        let place = null;
+        try {
+            await viewer.setBanner(await getString('note_place', 'mod_hotspot'));
+            place = await pick(viewer.panes, (pane) => (pane.type === 'code' ? 'line_range' : 'point'));
+        } finally {
+            viewer.isPicking = false;
+            await viewer.setBanner('');
+        }
         if (place) {
             await this.edit({id: 0, title: '', note: '', confidence: 'review', ...place});
         }
@@ -119,6 +123,9 @@ export default class Notes {
      */
     async save(form) {
         const button = form.querySelector('[type="submit"]');
+        if (button.disabled) {
+            return;
+        }
         const data = new FormData(form);
         const {id, shape, geometry, side, pagenum, timestart, timeend} = this.note;
         button.disabled = true;
@@ -149,6 +156,10 @@ export default class Notes {
             await waitForPerson(deleteCancelPromise(getString('delete'), question, getString('delete')));
         } catch (error) {
             // The person has changed their mind.
+            return;
+        }
+        if (!this.viewer.find(note.key)) {
+            // A double click has opened two dialogs.
             return;
         }
         await deleteNote(this.viewer.cmid, note.id);
