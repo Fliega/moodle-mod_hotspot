@@ -57,7 +57,38 @@ class pins {
     public function all(): array {
         global $DB;
         $conditions = ['hotspotid' => $this->activity->id, 'userid' => 0];
-        return $DB->get_records('hotspot_pins', $conditions, 'pagenum, timestart, id');
+        $rows = $DB->get_records('hotspot_pins', $conditions, 'pagenum, timestart, id');
+        return array_map(fn(\stdClass $row): \stdClass => self::fitted($row, $this->activity), $rows);
+    }
+
+    /**
+     * A pin with a place that fits the present file.
+     *
+     * The file can be replaced by one of another kind, and a backup can be edited. An area of a picture has no lines, and page 7
+     * of a PDF file is out of reach in an image. Such a pin stands at the start until somebody moves it.
+     *
+     * @param \stdClass $row Row of the table
+     * @param activity $activity
+     * @return \stdClass
+     */
+    public static function fitted(\stdClass $row, activity $activity): \stdClass {
+        $type = $row->side === 'secondary' ? $activity->record->mediatype2 : $activity->record->mediatype;
+        if (!$type) {
+            return $row;
+        }
+        $shapes = geometry_engine::shapes($type);
+        if (!in_array($row->shape, $shapes, true)) {
+            $row->shape = $shapes[0];
+            $row->geometry = $row->shape === 'line_range' ? '{"start":1,"end":1}' : '{"x":0.5,"y":0.5}';
+        }
+        if ($type !== 'pdf') {
+            $row->pagenum = 1;
+        }
+        if (!in_array($type, ['video', 'audio'], true)) {
+            $row->timestart = null;
+            $row->timeend = null;
+        }
+        return $row;
     }
 
     /**
@@ -69,7 +100,7 @@ class pins {
     public function get(int $id): \stdClass {
         global $DB;
         $conditions = ['id' => $id, 'hotspotid' => $this->activity->id, 'userid' => 0];
-        return $DB->get_record('hotspot_pins', $conditions, '*', MUST_EXIST);
+        return self::fitted($DB->get_record('hotspot_pins', $conditions, '*', MUST_EXIST), $this->activity);
     }
 
     /**
@@ -107,6 +138,33 @@ class pins {
      */
     private static function time(mixed $value): float {
         return is_numeric($value) ? round(min(360000, max(0, (float) $value)), 2) : 0.0;
+    }
+
+    /**
+     * Finds a pin with the same title at the same place that was made a moment ago.
+     *
+     * When the answer to a new pin is lost on its way, the form stays open and is sent again. That must change the pin and not
+     * add another one.
+     *
+     * @param array $data Place and title
+     * @return int Id, 0 if there is none
+     */
+    public function find_recent(array $data): int {
+        $place = self::place($data, $this->activity);
+        $title = text::limit((string) ($data['title'] ?? ''), 255);
+        foreach ($this->all() as $id => $pin) {
+            $same = $pin->title === $title && $pin->timecreated > activity::now() - HOURSECS;
+            foreach (['side', 'shape', 'geometry'] as $name) {
+                $same = $same && $pin->$name === $place[$name];
+            }
+            foreach (['pagenum', 'timestart', 'timeend'] as $name) {
+                $same = $same && abs((float) $pin->$name - (float) $place[$name]) < 0.005;
+            }
+            if ($same) {
+                return (int) $id;
+            }
+        }
+        return 0;
     }
 
     /**
@@ -280,6 +338,7 @@ class pins {
         $event = pin_deleted::create(['context' => $this->activity->context, 'objectid' => $id]);
         $event->add_record_snapshot('hotspot_pins', $pin);
         $event->trigger();
+        progress::complete_waiting($this->activity);
     }
 
     /**

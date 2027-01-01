@@ -25,17 +25,20 @@ namespace mod_hotspot\local;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class text {
+    /** @var string Tags that a name can contain, for example from a language filter */
+    private const TAGS = 'a|abbr|b|bdi|bdo|br|cite|code|del|div|em|font|i|img|ins|kbd|mark|p|q|s|small|span|strong|sub|sup|tt|u';
+
     /**
      * Name or title as plain text, with filters such as multilang. It has to be escaped on output.
      *
-     * The filter for tags cuts "p<0.05", so signs that do not open a tag are protected first.
+     * The filter for tags cuts "p<0.05", "i<n" and "List<String>", so signs that do not open a tag of HTML are protected first.
      *
      * @param string $text
      * @param \core\context $context
      * @return string
      */
     public static function plain(string $text, \core\context $context): string {
-        $text = preg_replace('~<(?![a-z/!?])~i', '&lt;', $text);
+        $text = preg_replace('~<(?!/?(?:' . self::TAGS . ')(?:\s[^<>]*)?/?>)~i', '&lt;', $text);
         $text = format_string($text, true, ['context' => $context]);
         return html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
     }

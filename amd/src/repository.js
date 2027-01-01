@@ -22,11 +22,8 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-import {call as fetchMany} from 'core/ajax';
-import {ConnectionError} from 'mod_hotspot/util';
-
-/** @type {Number} A server that does not answer must not block the page for ever. */
-const TIMEOUT = 30000;
+import {request} from 'mod_hotspot/request';
+import {isGone} from 'mod_hotspot/util';
 
 /**
  * Calls one web service.
@@ -35,12 +32,23 @@ const TIMEOUT = 30000;
  * @param {Object} args
  * @returns {Promise<Object>}
  */
-const call = async(name, args) => {
+const call = (name, args) => request(`mod_hotspot_${name}`, args);
+
+/**
+ * Deletes something. What is gone already counts as deleted: the answer to the first request can be lost on its way.
+ *
+ * @param {String} name
+ * @param {Object} args
+ * @returns {Promise<Object>}
+ */
+const remove = async(name, args) => {
     try {
-        return await fetchMany([{methodname: `mod_hotspot_${name}`, args}], true, true, false, TIMEOUT)[0];
+        return await call(name, args);
     } catch (error) {
-        // An answer of Moodle has a code. Without one, the request never got that far.
-        throw error?.errorcode ? error : new ConnectionError();
+        if (isGone(error)) {
+            return {};
+        }
+        throw error;
     }
 };
 
@@ -98,7 +106,7 @@ export const saveNote = (cmid, note) => call('save_note', {cmid, ...note});
  * @param {Number} noteid
  * @returns {Promise<Object>}
  */
-export const deleteNote = (cmid, noteid) => call('delete_note', {cmid, noteid});
+export const deleteNote = (cmid, noteid) => remove('delete_note', {cmid, noteid});
 
 /**
  * Places the own pin in a seminar.
@@ -136,7 +144,7 @@ export const movePin = (cmid, pinid, place) => call('move_pin', {cmid, pinid, ..
  * @param {Number} pinid
  * @returns {Promise<Object>}
  */
-export const deletePin = (cmid, pinid) => call('delete_pin', {cmid, pinid});
+export const deletePin = (cmid, pinid) => remove('delete_pin', {cmid, pinid});
 
 /**
  * Saves the order of the tour.
@@ -163,4 +171,4 @@ export const saveLayer = (cmid, layer) => call('save_layer', {cmid, ...layer});
  * @param {Number} layerid
  * @returns {Promise<Object>}
  */
-export const deleteLayer = (cmid, layerid) => call('delete_layer', {cmid, layerid});
+export const deleteLayer = (cmid, layerid) => remove('delete_layer', {cmid, layerid});

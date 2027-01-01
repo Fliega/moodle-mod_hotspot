@@ -156,6 +156,78 @@ final class exchange_test extends base_testcase {
     }
 
     /**
+     * Writes a package whose description is changed.
+     *
+     * @param callable $edit Gets the content and returns the new one
+     * @param string[] $files More files by name
+     * @return \stored_file
+     */
+    private function edited_package(callable $edit, array $files = []): \stored_file {
+        $path = make_request_directory() . '/edited.h5p';
+        copy(__DIR__ . '/fixtures/hotspots.h5p', $path);
+        $zip = new \ZipArchive();
+        $zip->open($path);
+        $content = json_decode($zip->getFromName('content/content.json'), true);
+        $zip->addFromString('content/content.json', json_encode($edit($content)));
+        foreach ($files as $name => $text) {
+            $zip->addFromString($name, $text);
+        }
+        $zip->close();
+        return get_file_storage()->create_file_from_pathname([
+            'contextid' => \core\context\system::instance()->id, 'component' => 'mod_hotspot', 'filearea' => 'test',
+            'itemid' => 1, 'filepath' => '/', 'filename' => 'edited.h5p',
+        ], $path);
+    }
+
+    /**
+     * A package that fails half way leaves no activity behind.
+     */
+    public function test_h5p_leaves_nothing_half_made(): void {
+        global $DB;
+        $package = $this->edited_package(function (array $content): array {
+            $content['hotspots'][1]['position']['x'] = '1e999';
+            return $content;
+        });
+        $migrator = new h5p_migrator($package);
+        $this->assert_refused('error_geometry', fn() => $migrator->create($this->course, 0));
+        $this->assertSame(0, $DB->count_records('hotspot'));
+        $this->assertSame(0, $DB->count_records('hotspot_pins'));
+        $this->assertSame([], get_fast_modinfo($this->course)->get_instances_of('hotspot'));
+    }
+
+    /**
+     * An image that no browser shows is refused before an activity is made.
+     */
+    public function test_h5p_image_kind(): void {
+        global $DB;
+        $bitmap = 'BM' . pack('VvvVVVVvvVVVVVV', 58, 0, 0, 54, 40, 1, 1, 1, 24, 0, 4, 0, 0, 0, 0) . "\0\0\0\0";
+        $package = $this->edited_package(function (array $content): array {
+            $content['image']['path'] = 'images/old.bmp';
+            return $content;
+        }, ['content/images/old.bmp' => $bitmap]);
+        $migrator = new h5p_migrator($package);
+        $this->assert_refused('error_h5pimage', fn() => $migrator->create($this->course, 0));
+        $this->assertSame(0, $DB->count_records('hotspot'));
+    }
+
+    /**
+     * Texts from the plain text area keep their signs and lines, and a name keeps what follows after "p<".
+     */
+    public function test_plain_texts_in_questions(): void {
+        global $DB;
+        $activity = $this->activity();
+        $first = $this->pin($activity, 'If p<0.05', ['content' => "Reject p<0.05\nsecond line"]);
+        $this->pin($activity, 'Other');
+        $DB->set_field('hotspot_pins', 'contentformat', FORMAT_PLAIN, ['id' => $first->id]);
+        $target = array_key_first(quiz_exporter::targets($activity));
+        (new quiz_exporter($activity, array_keys((new pins($activity))->all())))->export($target, true, []);
+        $question = array_column($this->questions(), null, 'name')['If p< 0.05'];
+        $this->assertStringContainsString('Reject p&lt;0.05', $question->questiontext);
+        $this->assertMatchesRegularExpression('~<br ?/?>\s*second line~', $question->questiontext);
+        $this->assertContains('If p&lt;0.05', array_column($question->options->answers, 'answer'));
+    }
+
+    /**
      * Packages of another kind and damaged ones are refused.
      */
     public function test_h5p_refuses(): void {

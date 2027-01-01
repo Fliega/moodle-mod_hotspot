@@ -149,6 +149,41 @@ class progress {
     }
 
     /**
+     * Completes the activity for learners who have opened enough of the pins that are left after one was deleted.
+     *
+     * Their pins are all marked as opened, so none of their clicks would ask for the completion again.
+     *
+     * @param activity $activity
+     */
+    public static function complete_waiting(activity $activity): void {
+        global $CFG, $DB;
+        require_once($CFG->libdir . '/completionlib.php');
+        $completion = new \completion_info($activity->cm->get_course());
+        $percent = min(100, (int) $activity->record->completionpins);
+        $total = $DB->count_records('hotspot_pins', ['hotspotid' => $activity->id, 'userid' => 0]);
+        if (!$percent || !$total || !$completion->is_enabled($activity->cm)) {
+            return;
+        }
+        $sql = 'SELECT t.userid
+                  FROM {hotspot_telemetry} t
+             LEFT JOIN {course_modules_completion} c ON c.userid = t.userid AND c.coursemoduleid = :cmid
+                       AND c.completionstate <> :incomplete
+                 WHERE t.hotspotid = :hotspotid AND t.status = :status AND c.id IS NULL
+              GROUP BY t.userid
+                HAVING COUNT(t.id) >= :needed';
+        $users = $DB->get_fieldset_sql($sql, [
+            'cmid' => $activity->cm->id,
+            'incomplete' => COMPLETION_INCOMPLETE,
+            'hotspotid' => $activity->id,
+            'status' => self::VIEWED,
+            'needed' => (int) ceil($total * $percent / 100),
+        ]);
+        foreach ($users as $userid) {
+            $completion->update_state($activity->cm, COMPLETION_COMPLETE, $userid);
+        }
+    }
+
+    /**
      * How many pins there are, and how many this learner has opened.
      *
      * @return int[] Opened and all

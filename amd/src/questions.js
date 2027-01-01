@@ -74,17 +74,28 @@ export const init = () => {
         return;
     }
     let isReady = false;
+    let isDrawing = false;
     form.addEventListener('submit', (event) => {
         const drags = form.querySelector('[type="checkbox"][name="drags"]');
         if (isReady || event.defaultPrevented || event.submitter?.name === 'cancel' || !drags?.checked) {
             return;
         }
         event.preventDefault();
+        if (isDrawing) {
+            return;
+        }
+        isDrawing = true;
         run(async() => {
-            const images = await draw(root);
-            form.querySelector('[data-region="mhs-images"]').value = JSON.stringify(images);
-            isReady = true;
-            form.requestSubmit(event.submitter);
+            try {
+                const images = await draw(root);
+                form.querySelector('[data-region="mhs-images"]').value = JSON.stringify(images);
+                isReady = true;
+                form.requestSubmit(event.submitter);
+            } finally {
+                // When the form stays open, other pins can be chosen, and they need other pages.
+                isReady = false;
+                isDrawing = false;
+            }
         });
     });
 };

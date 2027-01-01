@@ -30,7 +30,7 @@ import {cancel, pick} from 'mod_hotspot/capture';
 import {clusters} from 'mod_hotspot/geometry';
 import {setSeminar, submitSeminar} from 'mod_hotspot/repository';
 import {Explore} from 'mod_hotspot/tour_player';
-import {clock, inkOn, run, waitForPerson} from 'mod_hotspot/util';
+import {clock, inkOn, run, SessionError, tell, waitForPerson} from 'mod_hotspot/util';
 
 const OWN = '#1d4ed8';
 
@@ -45,6 +45,12 @@ export default class Seminar extends Explore {
         super(viewer);
         this.name = 'seminar';
         viewer.panes.forEach((pane) => pane.on('page', () => this.isOpen && this.heat()));
+        document.addEventListener('visibilitychange', () => {
+            // What a tab in the background has missed is fetched as soon as somebody looks at it.
+            if (!document.hidden && this.isOpen && this.isLate) {
+                this.update();
+            }
+        });
     }
 
     /** Shows the task or the results. */
@@ -100,21 +106,36 @@ export default class Seminar extends Explore {
         if (!this.isOpen || (revealed && !isTeacher)) {
             return;
         }
-        this.timer = window.setTimeout(async() => {
-            if (!document.hidden && !this.isPlacing) {
-                // A round without an answer is repeated later.
-                await this.reload().catch((error) => window.console.warn(error));
+        this.timer = window.setTimeout(() => this.update(), delay);
+    }
+
+    /** Asks for the results without being told to. A round without an answer is repeated later. */
+    async update() {
+        window.clearTimeout(this.timer);
+        // Also, a request of a hidden tab with the old session would disturb a login in another tab.
+        this.isLate = document.hidden;
+        if (!document.hidden && !this.isPlacing && !this.isBusy) {
+            try {
+                await this.reload();
+                this.isWarned = false;
+            } catch (error) {
+                window.console.warn(error);
+                if (error instanceof SessionError && !this.isWarned) {
+                    this.isWarned = true;
+                    await tell(error);
+                }
             }
-            this.schedule();
-        }, delay);
+        }
+        this.schedule();
     }
 
     /** Loads the state again and shows what has changed. */
     async reload() {
-        const old = JSON.stringify([this.viewer.state.seminar.revealed, this.viewer.state.seminar.count]);
+        // A new round takes the own pin away, and a learner has to see that.
+        const read = ({revealed, count, own, prompt}) => JSON.stringify([revealed, count, own, prompt]);
+        const old = read(this.viewer.state.seminar);
         await this.viewer.load();
-        const now = JSON.stringify([this.viewer.state.seminar.revealed, this.viewer.state.seminar.count]);
-        if (this.isOpen && old !== now) {
+        if (this.isOpen && !this.isPlacing && old !== read(this.viewer.state.seminar)) {
             this.viewer.showTabs();
             await this.viewer.showLayers();
             await this.show();
@@ -190,13 +211,12 @@ export default class Seminar extends Explore {
      * @param {String} action
      */
     async act(action) {
-        const {cmid} = this.viewer;
         if (action === 'seminar-place') {
             await this.place();
         } else if (action === 'seminar-reveal') {
-            await setSeminar(cmid, true);
+            await this.change(true);
         } else if (action === 'seminar-hide') {
-            await setSeminar(cmid, false);
+            await this.change(false);
         } else if (action === 'seminar-clear') {
             try {
                 const title = getString('seminar_clear', 'mod_hotspot');
@@ -205,24 +225,58 @@ export default class Seminar extends Explore {
                 // The teacher has changed their mind.
                 return;
             }
-            await setSeminar(cmid, false, true);
+            await this.change(false, true);
+        } else if (action === 'seminar-refresh') {
+            await this.reload();
+            this.schedule();
         }
-        await run(() => this.reload());
-        this.schedule();
+    }
+
+    /**
+     * Shows or hides the results. A second click while the first one is on its way does nothing.
+     *
+     * @param {Boolean} revealed
+     * @param {Boolean} clear Whether a new round starts
+     */
+    async change(revealed, clear = false) {
+        if (this.isBusy) {
+            return;
+        }
+        this.isBusy = true;
+        try {
+            await setSeminar(this.viewer.cmid, revealed, clear);
+            await this.reload();
+        } finally {
+            this.isBusy = false;
+            this.schedule();
+        }
     }
 
     /** Places the own pin. */
     async place() {
+        if (this.isPlacing) {
+            // The same button ends it, as with private pins.
+            cancel();
+            return;
+        }
         this.isPlacing = true;
-        await this.viewer.setBanner(await getString('seminar_place_help', 'mod_hotspot'));
-        const place = await pick(this.viewer.panes, (pane) => (pane.type === 'code' ? 'line' : 'point'));
-        this.isPlacing = false;
-        await this.viewer.setBanner('');
+        let place = null;
+        try {
+            await this.viewer.setBanner(await getString('seminar_place_help', 'mod_hotspot'));
+            place = await pick(this.viewer.panes, (pane) => (pane.type === 'code' ? 'line' : 'point'));
+        } finally {
+            this.isPlacing = false;
+            await this.viewer.setBanner('');
+        }
         if (place) {
-            await submitSeminar(this.viewer.cmid, place);
-            await this.viewer.load();
-            await this.show();
-            await addToast(await getString('seminar_saved', 'mod_hotspot'));
+            try {
+                await submitSeminar(this.viewer.cmid, place);
+                await addToast(await getString('seminar_saved', 'mod_hotspot'));
+            } finally {
+                // Also when the results were opened in the meantime and the pin was refused.
+                await run(() => this.reload());
+                this.schedule();
+            }
         }
     }
 }

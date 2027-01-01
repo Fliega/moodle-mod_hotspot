@@ -53,6 +53,17 @@ class media {
     private const IMAGES = ['image/jpeg', 'image/png', 'image/gif', 'image/webp', 'image/svg+xml', 'image/avif'];
 
     /**
+     * Whether a file outside of Moodle is an image that can carry pins. Its name and its content have to say so.
+     *
+     * @param string $path
+     * @return bool
+     */
+    public static function is_image(string $path): bool {
+        return in_array(mimeinfo('type', basename($path)), self::IMAGES, true)
+            && str_starts_with((string) mime_content_type($path), 'image/');
+    }
+
+    /**
      * Kind of a file.
      *
      * @param \stored_file $file

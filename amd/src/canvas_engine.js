@@ -123,6 +123,11 @@ export class Pane extends Emitter {
         if (player) {
             this.adapter.connect(player);
             this.adapter.on('time', () => this.onTime());
+            this.adapter.on('length', () => {
+                // The file was late: now its size and the places on the timeline are known.
+                this.layout();
+                this.render();
+            });
         }
         this.listen();
         this.layout();

@@ -121,6 +121,17 @@ class behat_mod_hotspot extends behat_base {
     }
 
     /**
+     * Ends the session of a user, as after a long break.
+     *
+     * @When the session of :username ends for the hotspot page
+     * @param string $username
+     */
+    public function the_session_ends(string $username): void {
+        global $DB;
+        \core\session\manager::destroy_user_sessions($DB->get_field('user', 'id', ['username' => $username], MUST_EXIST));
+    }
+
+    /**
      * Lets every request of the page fail, or lets them through again.
      *
      * @When /^the server is (?P<state>away|back) for the hotspot page$/
