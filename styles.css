@@ -1186,7 +1186,8 @@
 }
 
 /* The message about a lost connection. */
-.mhs-lost {
+/* Two classes: .alert of Moodle comes later and would put the message at the end of the page. */
+.mhs-lost.alert {
     position: fixed;
     z-index: 1090;
     top: 4.5rem;

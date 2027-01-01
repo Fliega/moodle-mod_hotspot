@@ -77,6 +77,7 @@ Feature: The login ends while somebody works on an activity with pins
     And the session of "tinabrackenmoss" ends for the hotspot page
     And I press "Add to question bank"
     And I should see "Your login has ended."
+    And the message about the lost connection should be at the top of the window
     And I press "Cancel"
     And I set the field "Username" to "tinabrackenmoss"
     And I set the field "Password" to "tinabrackenmoss"

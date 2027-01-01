@@ -4,6 +4,8 @@
 
 - When the login ends while a page is open, the page says so and keeps what was typed. After a login in another tab, *Save* works
   again. Before, a private pin could not be saved any more, and the editor left for the login page and lost the text
+- The messages about an ended login and a lost connection stood at the end of the page, where they were easily missed, and covered
+  buttons there. They are at the top of the window now
 - A server that does not answer is given up after 30 seconds. Before, the buttons stayed switched off
 - A private pin, a pin or a layer is there once when it is sent again after a lost answer
 - Somebody who deletes a pin that is already gone sees no error, and a change to a deleted one says that it is gone

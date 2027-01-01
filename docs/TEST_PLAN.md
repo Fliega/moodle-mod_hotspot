@@ -174,8 +174,9 @@ Use the developer tools of the browser to block requests or to switch the networ
       is exactly one pin. *Automatic: learner.feature*
 - [ ] TP-91 The server accepts the request but does not answer. After 30 seconds the same message appears, and *Save* can be pressed again.
       *Automatic: viewer.test.mjs*
-- [ ] TP-92 Write a private pin, log out in another tab, save. "Your login has ended" appears and the text stays. Log in again in the
-      other tab and save: there is exactly one pin. The same with a pin in the editor. *Automatic: login.feature*
+- [ ] TP-92 Write a private pin, log out in another tab, save. "Your login has ended" appears at the top of the
+      window, also when the page is scrolled, and the text stays. Log in again in the other tab and save: there is exactly one pin. The
+      same with a pin in the editor. *Automatic: login.feature*
 - [ ] TP-93 Open pins without a network. The texts that are already loaded can be read, and a note says that progress is not saved.
 - [ ] TP-105 Empty the browser cache, open the activity and switch the network off while the page is still loading. "No connection" appears.
   Switch it on and load the page again: pins, private pins and "Test me" work. Case of version 1.0.2.

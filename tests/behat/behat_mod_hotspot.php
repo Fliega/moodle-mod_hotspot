@@ -161,6 +161,18 @@ class behat_mod_hotspot extends behat_base {
     }
 
     /**
+     * Checks that a lost connection or login is told at the top of the window, wherever somebody has scrolled to.
+     *
+     * @Then the message about the lost connection should be at the top of the window
+     */
+    public function the_message_is_at_the_top(): void {
+        $top = $this->evaluate_script("document.querySelector('.mhs-lost').getBoundingClientRect().top");
+        if ($top < 0 || $top > 150) {
+            throw new ExpectationException("The message is $top pixels below the top of the window.", $this->getSession());
+        }
+    }
+
+    /**
      * Opens a page of an activity by its address: | questions | idnumber or name of the activity |
      *
      * @param string $type Page
