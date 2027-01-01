@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.5
+
+- Every template and stylesheet names its copyright holder and licence, as Moodle asks for. Nothing changes in use.
+
 ## 1.0.4
 
 - When the login ends while a page is open, the page says so and keeps what was typed. After a login in another tab, *Save* works
