@@ -65,6 +65,7 @@ Feature: The login ends while somebody works on an activity with pins
   Scenario: After a long break the import and the export are still about the same course and activity
     Given I am on the "Course 1" "Course" page logged in as "tinagreenfield"
     And I navigate to "Import H5P image hotspots" in current page administration
+    And I should see "Import H5P image hotspots" in the "#region-main" "css_element"
     When the session of "tinagreenfield" ends for the hotspot page
     And I press "Cancel"
     And I set the field "Username" to "tinagreenfield"
@@ -73,6 +74,7 @@ Feature: The login ends while somebody works on an activity with pins
     Then I should see "Import H5P image hotspots" in the "#region-main" "css_element"
     And I am on the "hs1" "hotspot activity" page
     And I navigate to "Export to question bank" in current page administration
+    And "Add to question bank" "button" should be visible
     And the session of "tinagreenfield" ends for the hotspot page
     And I press "Add to question bank"
     And I should see "Your login has ended."
