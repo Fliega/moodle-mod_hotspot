@@ -78,7 +78,7 @@ the H5P activities stay as they are.
 | What | How much (version 1.0.4; rows marked * are from 1.0.3) |
 |---|---|
 | Unit tests | 108 tests with 373 checks, Moodle 4.5 and 5.3, each with PostgreSQL and MariaDB |
-| Browser tests | 21 scenarios with 400 steps in Chrome on Moodle 4.5 and 5.3, with accessibility checks (WCAG 2.2 AA); in Firefox with version 1.0.3 |
+| Browser tests | 21 scenarios with 399 steps in Chrome on Moodle 4.5 and 5.3, with accessibility checks (WCAG 2.2 AA); in Firefox with version 1.0.3 |
 | JavaScript tests | 36 tests in Node.js 22: ended login, lost answers, double clicks |
 | Full course (measured with 1.0.0) | 60 learners, 811 pins, a picture of 24 megapixels, a PDF file with 120 pages, 3000 lines of code; pages open in 0.4 to 1.4 seconds |
 | Access * | teacher, tutor of one group, tutor without a group, learner, visitor |

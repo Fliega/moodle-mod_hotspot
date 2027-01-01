@@ -159,4 +159,19 @@ class behat_mod_hotspot extends behat_base {
             };
         })()");
     }
+
+    /**
+     * Opens a page of an activity by its address: | questions | idnumber or name of the activity |
+     *
+     * @param string $type Page
+     * @param string $identifier Activity
+     * @return moodle_url
+     */
+    protected function resolve_page_instance_url(string $type, string $identifier): moodle_url {
+        if (strtolower($type) !== 'questions') {
+            throw new Exception("Unknown page: $type");
+        }
+        $cm = $this->get_course_module_for_identifier($identifier);
+        return new moodle_url('/mod/hotspot/questions.php', ['id' => $cm->id]);
+    }
 }

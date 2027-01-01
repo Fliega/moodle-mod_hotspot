@@ -72,8 +72,7 @@ Feature: The login ends while somebody works on an activity with pins
     And I set the field "Password" to "tinagreenfield"
     And I press "Log in"
     Then I should see "Import H5P image hotspots" in the "#region-main" "css_element"
-    And I am on the "hs1" "hotspot activity" page
-    And I navigate to "Export to question bank" in current page administration
+    And I am on the "hs1" "mod_hotspot > questions" page
     And "Add to question bank" "button" should be visible
     And the session of "tinagreenfield" ends for the hotspot page
     And I press "Add to question bank"
