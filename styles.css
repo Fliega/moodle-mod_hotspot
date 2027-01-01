@@ -1,3 +1,9 @@
+/**
+ * @package    mod_hotspot
+ * @copyright  2026 Fliega {@link http://fliega.com}
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
 /* Colours come from the theme. The second value is for Moodle 4.5, which has no such variables. */
 .mhs-app {
     --mhs-accent: var(--bs-primary, var(--primary, #0f6cbf));
